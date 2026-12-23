@@ -114,7 +114,7 @@ function getResultMeta(score: number): {
     return {
       badge: "Fast perfekt!",
       headline: "Nur ein Detail fehlte zur vollen Punktzahl.",
-      copy: "Du bist schon nah dran. Mit praxisnahen Beispielen aus dem Verkehr im Ammerland und in Oldenburg schließt du die letzten Lücken mühelos.",
+      copy: "Du bist schon nah dran. Mit praxisnahen Beispielen aus dem Verkehr in Leipzig-Engelsdorf und rund um Leipzig schließt du die letzten Lücken mühelos.",
     };
   }
   return {
@@ -417,7 +417,7 @@ export function MiniTheoryQuizSection() {
                 </div>
                 <p className="mt-3 text-xs leading-relaxed text-[#ECF0F1]/70">
                   {isFinished
-                    ? "Lust auf mehr? Komm unverbindlich in eine Theorie-Probestunde in Friedrichsfehn, Edewecht oder Oldenburg-Eversten."
+                    ? "Lust auf mehr? Komm unverbindlich in eine Theorie-Probestunde in Leipzig-Engelsdorf (Engelsdorfer Str. 263)."
                     : "Beantworte alle 3 Fragen für deine persönliche Einschätzung und Tipps zur Prüfungsvorbereitung."}
                 </p>
               </div>

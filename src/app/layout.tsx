@@ -24,31 +24,31 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://fahrschule-rohde.de"),
+  metadataBase: new URL("https://fsr-leipzig.de"),
   title: {
     default:
-      "Fahrschule Rohde — Deine Fahrschule in Friedrichsfehn, Edewecht & Oldenburg",
-    template: "%s | Fahrschule Rohde",
+      "Fahrschule Stefan Rohde — Deine Fahrschule in Leipzig-Engelsdorf",
+    template: "%s | Fahrschule Stefan Rohde",
   },
   description:
-    "Fahrschule Rohde (Inhaber Frank Wichmann) in Friedrichsfehn, Edewecht & Oldenburg-Eversten: Führerschein Klasse B, B197, BF17, Motorrad A/A2/A1/B196/AM, Anhänger BE/B96, Klasse T und ASF-Seminare.",
+    "Fahrschule Stefan Rohde in Leipzig-Engelsdorf (Engelsdorfer Str. 263, 04319 Leipzig): Persönliche 1:1-Ausbildung für PKW B, B197, BF17 (75 € / 45 Min.), Motorrad A/A2/A1/B196/AM, Anhänger BE/B96 & ASF.",
   keywords: [
-    "Fahrschule Edewecht",
-    "Fahrschule Rohde",
-    "Führerschein B197 Ammerland",
-    "Fahrschule Friedrichsfehn",
-    "Motorradführerschein Oldenburg",
-    "Fahrschule Oldenburg-Eversten",
-    "Fahrschule Rohde Edewecht",
+    "Fahrschule Leipzig-Engelsdorf",
+    "Fahrschule Stefan Rohde",
+    "Fahrschule Rohde Leipzig",
+    "Führerschein B197 Leipzig",
+    "Fahrschule 04319 Leipzig",
+    "Motorradführerschein Leipzig",
+    "Anhängerführerschein BE Leipzig",
   ],
   openGraph: {
     type: "website",
     locale: "de_DE",
-    siteName: "Fahrschule Rohde",
+    siteName: "Fahrschule Stefan Rohde",
     title:
-      "Fahrschule Rohde — Deine Fahrschule in Friedrichsfehn, Edewecht & Oldenburg",
+      "Fahrschule Stefan Rohde — Deine Fahrschule in Leipzig-Engelsdorf",
     description:
-      "Familiäre Fahrschule im Ammerland & Oldenburg — drei Standorte, ein Team.",
+      "Persönliche 1:1-Fahrausbildung mit Stefan Rohde in Leipzig-Engelsdorf — PKW-Übungsstunde 75 € / 45 Min.",
   },
   robots: {
     index: true,

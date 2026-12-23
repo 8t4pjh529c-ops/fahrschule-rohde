@@ -2,7 +2,9 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { INSTRUCTORS } from "@/data/driving-school";
+import { ArrowUpRight, MapPin, Phone } from "lucide-react";
+import { BRANCHES, INSTRUCTORS, SCHOOL_INFO } from "@/data/driving-school";
+import { useContactOverlay } from "@/components/OverlayProvider";
 
 interface StatementToken {
   text: string;
@@ -12,15 +14,15 @@ interface StatementToken {
 const STATEMENT_TOKENS: StatementToken[] = [
   { text: "Bei" },
   { text: "Fahrschule" },
+  { text: "Stefan" },
   { text: "Rohde" },
   { text: "bekommst" },
   { text: "du" },
-  { text: "deine", highlight: true },
-  { text: "volle", highlight: true },
-  { text: "Aufmerksamkeit", highlight: true },
+  { text: "persönliche", highlight: true },
+  { text: "1:1-Betreuung", highlight: true },
   { text: "—" },
   { text: "ohne" },
-  { text: "Massenabfertigung," },
+  { text: "Fahrlehrer-Wechsel," },
   { text: "mit" },
   { text: "klaren" },
   { text: "Absprachen" },
@@ -30,16 +32,14 @@ const STATEMENT_TOKENS: StatementToken[] = [
   { text: "auf" },
   { text: "dem" },
   { text: "Beifahrersitz" },
-  { text: "im", highlight: true },
-  { text: "Ammerland", highlight: true },
-  { text: "&", highlight: true },
-  { text: "Oldenburg.", highlight: true },
+  { text: "in", highlight: true },
+  { text: "Leipzig-Engelsdorf.", highlight: true },
 ];
 
 const FLOATING_PILLS = [
-  { label: "Familiär & persönlich", rotate: -4 },
-  { label: "Ausbildungsbetrieb", rotate: 3 },
-  { label: "5 Profis im Team", rotate: -2 },
+  { label: "Persönlich 1:1", rotate: -4 },
+  { label: "Leipzig-Engelsdorf", rotate: 3 },
+  { label: "75 € / 45 Min. PKW", rotate: -2 },
 ] as const;
 
 interface ScrollWordProps {
@@ -63,6 +63,7 @@ function ScrollWord({ token, progress, range }: ScrollWordProps) {
 }
 
 export function Two26About() {
+  const { openOverlay } = useContactOverlay();
   const statementRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -71,6 +72,8 @@ export function Two26About() {
   });
 
   const totalTokens = STATEMENT_TOKENS.length;
+  const instructor = INSTRUCTORS[0];
+  const branch = BRANCHES[0];
 
   return (
     <section
@@ -84,7 +87,7 @@ export function Two26About() {
           id="about-heading"
           className="text-center text-xs font-bold uppercase tracking-[0.22em] text-[#757575]"
         >
-          ÜBER FAHRSCHULE ROHDE
+          ÜBER FAHRSCHULE STEFAN ROHDE
         </p>
 
         {/* Scroll-Scrubbed Word-Fill Statement */}
@@ -129,75 +132,124 @@ export function Two26About() {
           ))}
         </div>
 
-        {/* 5-Personen-Team-Strip */}
+        {/* Single-Instructor Editorial Spotlight Card */}
         <div id="team" className="mt-20 sm:mt-24">
           <div className="mb-8 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#757575]">
-                DEIN TEAM VOR ORT
+                DEIN FAHRLEHRER VOR ORT
               </p>
               <h2 className="mt-2 font-display text-4xl uppercase leading-[0.92] tracking-[-0.02em] text-[#111111] sm:text-5xl">
-                5 PROFIS. <span className="text-[#FE7D21]">EIN ANSPRECHPARTNER-TEAM.</span>
+                EIN FAHRLEHRER.{" "}
+                <span className="text-[#FE7D21]">VOLLE 1:1-BETREUUNG.</span>
               </h2>
             </div>
             <p className="max-w-sm text-sm text-[#757575]">
-              Von der ersten Anmeldung im Büro bis zur Prüfungsfahrt — echte Menschen statt Callcenter.
+              Von der ersten Anmeldung bis zur Prüfungsfahrt — ein fester
+              Ansprechpartner statt Massenbetrieb.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {INSTRUCTORS.map((person, index) => {
-              const isOrangeCircle = index % 2 === 0;
-              return (
-                <motion.article
-                  key={person.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.45,
-                    delay: index * 0.06,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className="flex min-w-0 flex-col justify-between rounded-[24px] border border-[#111111]/10 bg-[#FFFFFF] p-5 shadow-xs transition-transform duration-200 hover:-translate-y-1"
+          <motion.article
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="grid grid-cols-1 overflow-hidden rounded-[28px] border border-[#111111]/10 bg-[#FFFFFF] shadow-sm lg:grid-cols-12"
+          >
+            {/* Left High-Contrast Monogram Panel */}
+            <div className="relative flex flex-col justify-between bg-[#111111] p-7 text-[#ECF0F1] sm:p-9 lg:col-span-4">
+              <div className="flex items-center justify-between">
+                <span className="rounded-full bg-[#FE7D21] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#111111]">
+                  Inhaber &amp; Fahrlehrer
+                </span>
+                <span className="text-xs font-bold uppercase tracking-widest text-[#ECF0F1]/55">
+                  1:1
+                </span>
+              </div>
+
+              <div className="my-8 flex items-center gap-5">
+                <div
+                  aria-hidden="true"
+                  className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-[#FE7D21] font-display text-4xl tracking-wide text-[#111111] shadow-md"
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <div
-                        aria-hidden="true"
-                        className={`flex h-13 w-13 shrink-0 items-center justify-center rounded-full font-display text-xl tracking-wide text-[#FFFFFF] ${
-                          isOrangeCircle ? "bg-[#FE7D21]" : "bg-[#111111]"
-                        }`}
-                      >
-                        {person.initials}
-                      </div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#757575]">
-                        0{index + 1}
-                      </span>
-                    </div>
+                  {instructor.initials}
+                </div>
+                <div>
+                  <h3 className="font-display text-3xl uppercase leading-none tracking-tight text-[#FFFFFF] sm:text-4xl">
+                    {instructor.name}
+                  </h3>
+                  <p className="mt-1.5 text-xs font-semibold uppercase tracking-wider text-[#FE7D21]">
+                    Leipzig-Engelsdorf
+                  </p>
+                </div>
+              </div>
 
-                    <h3 className="mt-4 font-sans text-lg font-extrabold leading-tight text-[#111111]">
-                      {person.name}
-                    </h3>
-                    <p className="mt-1 text-xs font-medium leading-snug text-[#757575]">
-                      {person.role}
-                    </p>
-                  </div>
+              <div className="space-y-2 border-t border-[#ECF0F1]/12 pt-4 text-xs text-[#ECF0F1]/80">
+                <p className="flex items-center gap-2">
+                  <MapPin
+                    className="h-3.5 w-3.5 shrink-0 text-[#FE7D21]"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {branch.street}, {branch.postalCode} {branch.city}
+                  </span>
+                </p>
+                <a
+                  href={SCHOOL_INFO.phoneHref}
+                  className="inline-flex items-center gap-2 font-bold text-[#FFFFFF] transition-colors hover:text-[#FE7D21]"
+                >
+                  <Phone
+                    className="h-3.5 w-3.5 shrink-0 text-[#FE7D21]"
+                    aria-hidden="true"
+                  />
+                  <span className="tabular-nums">{SCHOOL_INFO.phone}</span>
+                </a>
+              </div>
+            </div>
 
-                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-[#111111]/8 pt-4">
-                    {person.specialties.map((spec) => (
-                      <span
-                        key={spec}
-                        className="rounded-full bg-[#ECF0F1] px-2.5 py-1 text-[11px] font-semibold text-[#111111]"
-                      >
-                        {spec}
-                      </span>
-                    ))}
-                  </div>
-                </motion.article>
-              );
-            })}
-          </div>
+            {/* Right Editorial Bio & Specialties */}
+            <div className="flex flex-col justify-between p-7 sm:p-9 lg:col-span-8">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FE7D21]">
+                  {instructor.role}
+                </p>
+                <blockquote className="mt-4 font-sans text-xl font-bold leading-snug text-[#111111] sm:text-2xl">
+                  &bdquo;{instructor.quote}&ldquo;
+                </blockquote>
+
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {instructor.specialties.map((spec) => (
+                    <span
+                      key={spec}
+                      className="rounded-full bg-[#ECF0F1] px-3.5 py-1.5 text-xs font-bold text-[#111111]"
+                    >
+                      {spec}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#111111]/10 pt-6">
+                <div className="text-xs text-[#757575]">
+                  <span className="font-bold text-[#111111]">
+                    PKW-Übungsstunde: 75 € / 45 Min.
+                  </span>{" "}
+                  · Mo &amp; Mi 17:00 – 19:00 Uhr vor Ort
+                </div>
+                <button
+                  type="button"
+                  onClick={() => openOverlay()}
+                  className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#111111] py-2 pr-2 pl-5 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors hover:bg-[#FE7D21] hover:text-[#111111]"
+                >
+                  <span>Kennenlernen</span>
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FE7D21] text-[#111111] transition-transform duration-200 group-hover:rotate-12 group-hover:bg-[#111111] group-hover:text-[#FFFFFF]">
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </button>
+              </div>
+            </div>
+          </motion.article>
         </div>
       </div>
     </section>

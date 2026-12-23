@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://fahrschule-rohde.de";
+  const baseUrl = "https://fsr-leipzig.de";
   const lastModified = new Date();
 
   return [

@@ -16,14 +16,14 @@ const FILTER_TABS: { id: FilterId; label: string }[] = [
   { id: "alle", label: "Alle" },
   { id: "pkw", label: "PKW" },
   { id: "motorrad", label: "Motorrad" },
-  { id: "anhaenger", label: "Anhänger & T" },
+  { id: "anhaenger", label: "Anhänger" },
   { id: "seminare", label: "Seminare" },
 ];
 
 const CATEGORY_LABEL: Record<LicenseCategoryId, string> = {
   pkw: "PKW",
   motorrad: "Motorrad & Roller",
-  anhaenger: "Anhänger & T",
+  anhaenger: "Anhänger",
   seminare: "Seminare & Extras",
 };
 
@@ -264,11 +264,13 @@ function ClassPosterCard({
       ? "bg-[#111111] text-[#ECF0F1]"
       : "bg-[#FE7D21] text-[#111111]";
 
-  const richtwertText =
-    cls.baseFee > 0
+  const isPkw = cls.category === "pkw";
+  const richtwertText = isPkw
+    ? `${formatEur(cls.lessonPrice)} / 45 Min. (= 1 Übungsstunde)`
+    : cls.baseFee > 0
       ? `Grundbetrag ab ${formatEur(cls.baseFee)}`
       : cls.lessonPrice > 0
-        ? `Fahrstunde ab ${formatEur(cls.lessonPrice)}`
+        ? `${formatEur(cls.lessonPrice)} / 45 Min.`
         : "Individuell auf Anfrage";
 
   return (
@@ -347,7 +349,9 @@ function ClassPosterCard({
         <div className="relative z-10 flex items-center justify-between gap-2 border-t border-current/15 pt-3.5 text-xs font-semibold">
           <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
             <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span className="truncate">{cls.durationHint}</span>
+            <span className="truncate">
+              {isPkw ? `${formatEur(cls.lessonPrice)} / 45 Min.` : cls.durationHint}
+            </span>
           </span>
           <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider opacity-80">
             Details +
@@ -421,7 +425,9 @@ function ClassPosterCard({
               {cls.name}
             </h3>
             <p className="truncate text-xs font-semibold uppercase tracking-[0.14em] text-[#FE7D21]">
-              {CATEGORY_LABEL[cls.category]}
+              {isPkw
+                ? `${CATEGORY_LABEL[cls.category]} · ${formatEur(cls.lessonPrice)} / 45 Min.`
+                : CATEGORY_LABEL[cls.category]}
             </p>
           </div>
         </div>
@@ -541,7 +547,7 @@ export function Two26ClassesGrid() {
             {/* 3 Tilted #111111 Capsule Pills */}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-0">
               <span className="inline-flex -rotate-3 items-center rounded-full bg-[#111111] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#ECF0F1] shadow-md sm:absolute sm:-top-1 sm:left-8">
-                14 Klassen
+                {LICENSE_CLASSES.length} Klassen
               </span>
               <span className="inline-flex rotate-2 items-center rounded-full bg-[#111111] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#ECF0F1] shadow-md sm:absolute sm:right-6 sm:top-1/2 sm:-translate-y-1/2">
                 Transparent

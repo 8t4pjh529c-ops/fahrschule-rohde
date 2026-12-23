@@ -107,17 +107,17 @@ const POSTER_CARDS: PosterCard[] = [
     ),
   },
   {
-    id: "standorte",
+    id: "standort",
     render: () => (
       <div className="relative flex aspect-square w-[260px] shrink-0 flex-col justify-between overflow-hidden rounded-[24px] border-2 border-[#111111] bg-[#FFFFFF] p-6 text-[#111111] sm:w-[330px] sm:p-7">
         <div className="flex items-center justify-between">
-          <span className="font-display text-3xl uppercase leading-none text-[#FE7D21] sm:text-4xl">
-            3 STANDORTE
+          <span className="font-display text-2xl uppercase leading-none text-[#FE7D21] sm:text-3xl">
+            LEIPZIG-ENGELSDORF
           </span>
-          <span className="h-3 w-3 rounded-full bg-[#111111]" />
+          <span className="h-3 w-3 shrink-0 rounded-full bg-[#111111]" />
         </div>
 
-        {/* Minimal vector route map */}
+        {/* Minimal vector pin & route */}
         <svg
           aria-hidden="true"
           viewBox="0 0 260 120"
@@ -125,34 +125,56 @@ const POSTER_CARDS: PosterCard[] = [
           className="my-auto h-28 w-full sm:h-32"
         >
           <path
-            d="M28 84 C 76 84, 86 30, 134 32 C 180 34, 184 82, 232 76"
+            d="M24 88 C 78 88, 92 40, 132 42 C 174 44, 182 86, 236 74"
             stroke="#111111"
             strokeWidth="3"
             strokeDasharray="6 6"
             strokeLinecap="round"
           />
-          <circle cx="28" cy="84" r="10" fill="#FE7D21" stroke="#111111" strokeWidth="3" />
-          <circle cx="134" cy="32" r="10" fill="#111111" />
-          <circle cx="232" cy="76" r="10" fill="#FE7D21" stroke="#111111" strokeWidth="3" />
-          <text x="14" y="110" fill="#111111" fontSize="10" fontWeight="700">
-            EDEWECHT
-          </text>
-          <text x="86" y="16" fill="#111111" fontSize="10" fontWeight="700">
-            FRIEDRICHSFEHN
-          </text>
-          <text x="184" y="106" fill="#111111" fontSize="10" fontWeight="700">
-            EVERSTEN
+          <circle cx="132" cy="42" r="14" fill="#FE7D21" stroke="#111111" strokeWidth="3.5" />
+          <circle cx="132" cy="42" r="4.5" fill="#111111" />
+          <text x="64" y="106" fill="#111111" fontSize="11" fontWeight="800">
+            ENGELSDORFER STR. 263
           </text>
         </svg>
 
         <p className="text-xs font-bold uppercase tracking-wider text-[#757575]">
-          Friedrichsfehn · Edewecht · Eversten
+          Engelsdorfer Str. 263 · 04319 Leipzig
         </p>
       </div>
     ),
   },
   {
-    id: "theorie-19",
+    id: "pkw-preis",
+    render: () => (
+      <div className="relative flex aspect-square w-[260px] shrink-0 flex-col justify-between overflow-hidden rounded-[24px] bg-[#111111] p-6 text-[#FFFFFF] sm:w-[330px] sm:p-7">
+        <div className="flex items-center justify-between">
+          <span className="rounded-full bg-[#FE7D21] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#111111]">
+            PKW Übungsstunde
+          </span>
+          <span className="text-xs font-bold uppercase tracking-wider text-[#FFFFFF]/65">
+            45 Min.
+          </span>
+        </div>
+
+        <div className="my-auto">
+          <p className="font-display text-7xl uppercase leading-[0.85] tracking-[-0.03em] text-[#FE7D21] sm:text-[6rem]">
+            75 €
+          </p>
+          <p className="font-display text-3xl uppercase leading-none text-[#FFFFFF]/40 sm:text-4xl">
+            PRO 45 MIN.
+          </p>
+        </div>
+
+        <div className="flex items-center justify-between border-t border-[#FFFFFF]/15 pt-3 text-xs font-bold uppercase tracking-wider">
+          <span>B · B197 · BF17 · B78</span>
+          <span className="text-[#FE7D21]">1:1</span>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: "theorie-1830",
     render: () => (
       <div className="relative flex aspect-square w-[260px] shrink-0 flex-col justify-between overflow-hidden rounded-[24px] bg-[#111111] p-6 text-[#FFFFFF] sm:w-[330px] sm:p-7">
         <div className="flex items-center justify-between">
@@ -166,16 +188,16 @@ const POSTER_CARDS: PosterCard[] = [
 
         <div className="my-auto">
           <p className="font-display text-7xl uppercase leading-[0.85] tracking-[-0.03em] text-[#FE7D21] sm:text-[5.8rem]">
-            19:00
+            18:30
           </p>
           <p className="font-display text-3xl uppercase leading-none text-[#FFFFFF]/30 sm:text-4xl">
-            UHR · BIS 20:30
+            UHR · BIS 20:00
           </p>
         </div>
 
         <div className="flex items-center justify-between border-t border-[#FFFFFF]/15 pt-3 text-xs font-bold uppercase tracking-wider">
-          <span>Mo / Mi · Friedrichsfehn</span>
-          <span className="text-[#FE7D21]">Di / Do</span>
+          <span>Mo &amp; Mi · Engelsdorf</span>
+          <span className="text-[#FE7D21]">Stefan Rohde</span>
         </div>
       </div>
     ),

@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://fahrschule-rohde.de/sitemap.xml",
+    sitemap: "https://fsr-leipzig.de/sitemap.xml",
   };
 }

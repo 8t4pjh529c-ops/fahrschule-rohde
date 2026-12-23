@@ -19,8 +19,6 @@ import {
   BRANCHES,
   LICENSE_CLASSES,
   SCHOOL_INFO,
-  type Branch,
-  type BranchId,
   type LicenseClass,
 } from "@/data/driving-school";
 import { useContactOverlay } from "@/components/OverlayProvider";
@@ -43,10 +41,6 @@ const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const CLASS_BY_ID = new Map<string, LicenseClass>(
   LICENSE_CLASSES.map((item) => [item.id, item]),
-);
-
-const BRANCH_BY_ID = new Map<BranchId, Branch>(
-  BRANCHES.map((branch) => [branch.id, branch]),
 );
 
 const START_MONTH_OPTIONS = [
@@ -104,8 +98,6 @@ export function ContactOverlay() {
 
   const [step, setStep] = useState<WizardStep>(1);
   const [selectedClassId, setSelectedClassId] = useState<string>("klasse-b197");
-  const [selectedBranchId, setSelectedBranchId] =
-    useState<BranchId>("friedrichsfehn");
   const [courseFormat, setCourseFormat] = useState<CourseFormat>("regulaer");
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -150,7 +142,7 @@ export function ContactOverlay() {
   }, [isOpen, closeOverlay]);
 
   const selectedClass = CLASS_BY_ID.get(selectedClassId) ?? LICENSE_CLASSES[0];
-  const selectedBranch = BRANCH_BY_ID.get(selectedBranchId) ?? BRANCHES[0];
+  const selectedBranch = BRANCHES[0];
 
   function updateField<K extends keyof FormState>(
     field: K,
@@ -292,25 +284,19 @@ export function ContactOverlay() {
                     </a>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-3">
-                    {BRANCHES.map((branch) => (
-                      <div
-                        key={branch.id}
-                        className="rounded-2xl bg-[#111111]/10 p-3.5 text-xs text-[#111111]"
-                      >
-                        <p className="flex items-center gap-1.5 font-bold">
-                          <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                          <span>{branch.shortName}</span>
-                        </p>
-                        <p className="mt-1 text-[#111111]/80">
-                          {branch.street}, {branch.postalCode} {branch.city}
-                        </p>
-                        <p className="mt-1 font-semibold text-[#111111]/90">
-                          {branch.openingHours[0]?.label.split("·")[0]?.trim()} ·{" "}
-                          {branch.openingHours[0]?.hours}
-                        </p>
-                      </div>
-                    ))}
+                  <div className="rounded-2xl bg-[#111111]/10 p-4 text-xs text-[#111111]">
+                    <p className="flex items-center gap-1.5 text-sm font-bold">
+                      <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>{selectedBranch.name}</span>
+                    </p>
+                    <p className="mt-1.5 text-[#111111]/85">
+                      {selectedBranch.street}, {selectedBranch.postalCode}{" "}
+                      {selectedBranch.city}
+                    </p>
+                    <p className="mt-1.5 font-semibold text-[#111111]/90">
+                      Anmeldung &amp; Service: Mo &amp; Mi · 17:00 – 19:00 Uhr ·
+                      Theorie: Mo &amp; Mi · 18:30 – 20:00 Uhr
+                    </p>
                   </div>
                 </div>
               </div>
@@ -451,37 +437,21 @@ export function ContactOverlay() {
                             </select>
                           </div>
 
-                          <div>
-                            <p className="text-xs font-bold uppercase tracking-wider text-[#757575]">
-                              Wunsch-Standort
+                          <div className="rounded-xl border border-black/10 bg-[#ECF0F1]/60 px-3.5 py-3 text-xs text-[#111111]">
+                            <p className="font-bold uppercase tracking-wider text-[#757575]">
+                              Standort
                             </p>
-                            <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
-                              {BRANCHES.map((branch) => {
-                                const active = selectedBranchId === branch.id;
-                                return (
-                                  <button
-                                    key={branch.id}
-                                    type="button"
-                                    onClick={() => setSelectedBranchId(branch.id)}
-                                    aria-pressed={active}
-                                    className={`rounded-xl border px-3 py-2.5 text-left text-xs font-bold transition-colors ${
-                                      active
-                                        ? "border-[#111111] bg-[#111111] text-[#FFFFFF]"
-                                        : "border-black/10 bg-[#ECF0F1]/60 text-[#111111] hover:border-[#FE7D21]"
-                                    }`}
-                                  >
-                                    <span className="block">{branch.shortName}</span>
-                                    <span
-                                      className={`mt-0.5 block text-[11px] font-medium ${
-                                        active ? "text-[#ECF0F1]/75" : "text-[#757575]"
-                                      }`}
-                                    >
-                                      {branch.openingHours[0]?.label.split("·")[0]?.trim()}
-                                    </span>
-                                  </button>
-                                );
-                              })}
-                            </div>
+                            <p className="mt-1 flex items-center gap-1.5 font-bold text-[#111111]">
+                              <MapPin
+                                className="h-3.5 w-3.5 shrink-0 text-[#FE7D21]"
+                                aria-hidden="true"
+                              />
+                              <span>
+                                {selectedBranch.street},{" "}
+                                {selectedBranch.postalCode}{" "}
+                                {selectedBranch.city} ({selectedBranch.shortName})
+                              </span>
+                            </p>
                           </div>
 
                           <div>

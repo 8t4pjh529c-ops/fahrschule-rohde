@@ -125,46 +125,48 @@ export function Footer() {
               </ul>
             </div>
 
-            {/* 3 Real Branches + Exact Hours */}
+            {/* Single Location: Leipzig-Engelsdorf */}
             <div className="sm:col-span-9">
               <h3 className="text-xs font-bold uppercase tracking-widest text-[#111111]/65">
-                Standorte &amp; Öffnungszeiten
+                Standort &amp; Öffnungszeiten
               </h3>
-              <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+              <div className="mt-4">
                 {BRANCHES.map((branch) => (
                   <div
                     key={branch.id}
-                    className="rounded-2xl bg-[#111111]/[0.07] p-4 text-xs text-[#111111]"
+                    className="rounded-2xl bg-[#111111]/[0.07] p-5 text-xs text-[#111111] sm:p-6"
                   >
-                    <p className="text-sm font-extrabold text-[#111111]">
-                      {branch.shortName}
-                    </p>
-                    <p className="mt-1 leading-relaxed text-[#111111]/85">
-                      {branch.street}
-                      <br />
-                      {branch.postalCode} {branch.city}
-                    </p>
-                    <dl className="mt-3 space-y-1.5 border-t border-[#111111]/12 pt-3">
+                    <div className="flex flex-wrap items-start justify-between gap-4">
+                      <div>
+                        <p className="text-base font-extrabold text-[#111111]">
+                          {branch.name}
+                        </p>
+                        <p className="mt-1 text-sm leading-relaxed text-[#111111]/85">
+                          {branch.street}, {branch.postalCode} {branch.city}
+                        </p>
+                      </div>
+                      <a
+                        href={branch.mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-full bg-[#111111] px-4 py-2 text-xs font-bold text-[#FFFFFF] transition-colors hover:bg-[#FFFFFF] hover:text-[#111111]"
+                      >
+                        Route planen
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                    <dl className="mt-4 grid grid-cols-1 gap-3 border-t border-[#111111]/12 pt-4 sm:grid-cols-3">
                       {branch.openingHours.map((slot) => (
                         <div key={slot.label}>
                           <dt className="font-semibold text-[#111111]/70">
                             {slot.label}
                           </dt>
-                          <dd className="font-bold tabular-nums text-[#111111]">
+                          <dd className="mt-0.5 text-sm font-bold tabular-nums text-[#111111]">
                             {slot.hours}
                           </dd>
                         </div>
                       ))}
                     </dl>
-                    <a
-                      href={branch.mapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-1 rounded-full bg-[#111111] px-3 py-1.5 text-[11px] font-bold text-[#FFFFFF] transition-colors hover:bg-[#FFFFFF] hover:text-[#111111]"
-                    >
-                      Route planen
-                      <span aria-hidden="true">↗</span>
-                    </a>
                   </div>
                 ))}
               </div>
@@ -177,7 +179,7 @@ export function Footer() {
       <div className="relative z-10 mt-14 w-full px-2 pb-20 sm:px-4 md:pb-2 lg:mt-20">
         <div className="mx-auto max-w-[1440px] px-2 sm:px-4">
           <p className="mb-1 text-xs font-semibold text-[#111111]/80 sm:text-sm">
-            © 2026 Fahrschule Rohde · Inhaber Frank Wichmann
+            © 2026 Fahrschule Stefan Rohde · Leipzig-Engelsdorf
           </p>
         </div>
 

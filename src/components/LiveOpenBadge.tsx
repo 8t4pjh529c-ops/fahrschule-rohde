@@ -9,7 +9,6 @@ interface LiveStatus {
 }
 
 function computeRohdeStatus(now: Date): LiveStatus {
-  // Convert to Europe/Berlin local weekday & minutes safely
   const formatter = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/Berlin",
     weekday: "short",
@@ -24,71 +23,49 @@ function computeRohdeStatus(now: Date): LiveStatus {
   const mins = hour * 60 + minute;
 
   const isServiceWindow = mins >= 17 * 60 && mins < 19 * 60;
-  const isTheoryWindow = mins >= 19 * 60 && mins < 20 * 60 + 30;
-  const isActiveEvening = isServiceWindow || isTheoryWindow;
+  const isTheoryWindow = mins >= 18 * 60 + 30 && mins < 20 * 60;
 
   if (weekday === "Mon" || weekday === "Wed") {
-    if (isServiceWindow) {
-      return {
-        isOpenNow: true,
-        label: "Jetzt geöffnet",
-        detail: "Friedrichsfehn · Service bis 19:00",
-      };
-    }
     if (isTheoryWindow) {
       return {
         isOpenNow: true,
         label: "Theorie läuft",
-        detail: "Friedrichsfehn · bis 20:30 Uhr",
+        detail: "Leipzig-Engelsdorf · bis 20:00 Uhr",
+      };
+    }
+    if (isServiceWindow) {
+      return {
+        isOpenNow: true,
+        label: "Jetzt geöffnet",
+        detail: "Engelsdorfer Str. 263 · bis 19:00 Uhr",
       };
     }
     if (mins < 17 * 60) {
       return {
         isOpenNow: false,
         label: "Heute ab 17:00",
-        detail: "Friedrichsfehn · Service & Theorie",
+        detail: "Leipzig-Engelsdorf · Service & Theorie",
       };
     }
     return {
       isOpenNow: false,
-      label: "Morgen ab 17:00",
-      detail: "Edewecht & Oldenburg-Eversten",
+      label: weekday === "Mon" ? "Mittwoch ab 17:00" : "Montag ab 17:00",
+      detail: "Leipzig-Engelsdorf · oder telefonisch",
     };
   }
 
-  if (weekday === "Tue" || weekday === "Thu") {
-    if (isServiceWindow) {
-      return {
-        isOpenNow: true,
-        label: "Jetzt geöffnet",
-        detail: "Edewecht & Eversten · bis 19:00",
-      };
-    }
-    if (isTheoryWindow) {
-      return {
-        isOpenNow: true,
-        label: "Theorie läuft",
-        detail: "Edewecht & Eversten · bis 20:30",
-      };
-    }
-    if (mins < 17 * 60) {
-      return {
-        isOpenNow: false,
-        label: "Heute ab 17:00",
-        detail: "Edewecht & Oldenburg-Eversten",
-      };
-    }
+  if (weekday === "Tue") {
     return {
       isOpenNow: false,
-      label: weekday === "Tue" ? "Morgen ab 17:00" : "Montag ab 17:00",
-      detail: "Friedrichsfehn · Service & Theorie",
+      label: "Morgen ab 17:00",
+      detail: "Leipzig-Engelsdorf · Engelsdorfer Str. 263",
     };
   }
 
   return {
-    isOpenNow: isActiveEvening && false,
+    isOpenNow: false,
     label: "Montag ab 17:00",
-    detail: "Friedrichsfehn · Service & Theorie",
+    detail: "Leipzig-Engelsdorf · oder telefonisch",
   };
 }
 
@@ -103,10 +80,10 @@ export function LiveOpenBadge() {
     return () => window.clearInterval(interval);
   }, []);
 
-  const label = status ? status.label : "Mo–Do · 17:00 – 19:00";
+  const label = status ? status.label : "Mo & Mi · 17:00 – 19:00";
   const detail = status
     ? status.detail
-    : "Friedrichsfehn, Edewecht & Eversten";
+    : "Leipzig-Engelsdorf · Engelsdorfer Str. 263";
   const isOpenNow = status?.isOpenNow ?? false;
 
   return (

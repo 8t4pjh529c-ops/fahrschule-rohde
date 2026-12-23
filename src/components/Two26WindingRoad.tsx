@@ -25,7 +25,7 @@ const MILESTONES: Milestone[] = [
     step: "01",
     leftTitle: "ANMELDUNG",
     rightTitle: "& ANTRAG",
-    caption: "Persönlich 17–19 Uhr vor Ort — wir starten deinen Behördenantrag direkt.",
+    caption: "Persönlich Mo & Mi 17–19 Uhr in der Engelsdorfer Str. 263 — wir starten deinen Antrag direkt.",
     align: "left",
     pillRotate: -2,
     icon: (
@@ -41,7 +41,7 @@ const MILESTONES: Milestone[] = [
     step: "02",
     leftTitle: "THEORIE",
     rightTitle: "ABENDS",
-    caption: "Mo/Mi in Friedrichsfehn, Di/Do in Edewecht & Eversten ab 19:00 Uhr.",
+    caption: "Mo & Mi in Leipzig-Engelsdorf ab 18:30 Uhr — verständlich und praxisnah.",
     align: "right",
     pillRotate: 2,
     icon: (
@@ -56,7 +56,7 @@ const MILESTONES: Milestone[] = [
     step: "03",
     leftTitle: "ERSTE",
     rightTitle: "FAHRT",
-    caption: "Ruhiger Einstieg ohne Stress — Schritt für Schritt ins Ammerland.",
+    caption: "Ruhiger 1:1-Einstieg mit Stefan Rohde — Schritt für Schritt durch Leipzig-Engelsdorf.",
     align: "left",
     pillRotate: -1.5,
     icon: (
@@ -87,7 +87,7 @@ const MILESTONES: Milestone[] = [
     step: "05",
     leftTitle: "PRÜFUNGS",
     rightTitle: "REIFE",
-    caption: "Realistische Prüfungs-Simulation auf echten Strecken rund um Oldenburg.",
+    caption: "Realistische Prüfungs-Simulation auf echten Strecken rund um Leipzig.",
     align: "left",
     pillRotate: -2,
     icon: (
@@ -107,7 +107,7 @@ const MILESTONES: Milestone[] = [
     step: "06",
     leftTitle: "SCHEIN",
     rightTitle: "IN DER HAND",
-    caption: "Geschafft! Sicher unterwegs — ob B197, Motorrad, Anhänger oder T.",
+    caption: "Geschafft! Sicher unterwegs — ob B197, Klasse B, Motorrad oder Anhänger.",
     align: "right",
     pillRotate: 1.5,
     icon: (

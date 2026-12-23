@@ -42,7 +42,6 @@ const DEFAULT_PRACTICE_LESSONS: Record<string, number> = {
   "klasse-be": 6,
   "klasse-b96": 0,
   "klasse-b196": 4,
-  "klasse-t": 12,
   "seminar-asf": 0,
   "seminar-auffrischung": 4,
 };
@@ -141,7 +140,11 @@ export function CostCalculatorSection() {
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[#757575] sm:text-base">
             Wähle deine Klasse, passe die geschätzten Übungsfahrten an und sieh
-            sofort eine transparente, unverbindliche Kostenübersicht.
+            sofort eine transparente Kostenübersicht — PKW-Übungsstunde:{" "}
+            <strong className="text-[#111111]">
+              75 € / 45 Min. (= 1 Übungsstunde)
+            </strong>
+            .
           </p>
         </div>
 
@@ -227,7 +230,9 @@ export function CostCalculatorSection() {
                         {item.name}
                       </span>
                       <span className="mt-2 text-xs text-[#757575] tabular-nums">
-                        Grundbetrag {formatEur(item.baseFee)}
+                        {item.category === "pkw"
+                          ? `${formatEur(item.lessonPrice)} / 45 Min. · Grundbetrag ${formatEur(item.baseFee)}`
+                          : `Grundbetrag ${formatEur(item.baseFee)}`}
                       </span>
                     </button>
                   );
@@ -307,9 +312,9 @@ export function CostCalculatorSection() {
                   </div>
 
                   <p className="mt-3 text-xs text-[#757575] tabular-nums">
-                    Einzelpreis je Übungsfahrt ({selectedClass.code}):{" "}
+                    Einzelpreis je Übungsstunde ({selectedClass.code}):{" "}
                     <strong className="text-[#111111]">
-                      {formatEur(selectedClass.lessonPrice)}
+                      {formatEur(selectedClass.lessonPrice)} / 45 Min. (= 1 Übungsstunde)
                     </strong>{" "}
                     · Pflicht-Sonderfahrten:{" "}
                     <strong className="text-[#111111]">
@@ -378,7 +383,7 @@ export function CostCalculatorSection() {
                       Erste-Hilfe &amp; Sehtest-Paket
                     </span>
                     <span className="mt-1 block text-xs text-[#757575]">
-                      Kombi-Termin direkt in unserer Filiale inkl. Passfotos
+                      Kombi-Termin in Leipzig-Engelsdorf inkl. Passfotos
                     </span>
                     <span className="mt-2 inline-block text-xs font-bold text-[#FE7D21] tabular-nums">
                       + {formatEur(FIRST_AID_ADDON_PRICE)}
@@ -444,9 +449,9 @@ export function CostCalculatorSection() {
               {!isFlatRateCourse ? (
                 <div className="flex items-baseline justify-between gap-4">
                   <dt className="text-[#ECF0F1]/80">
-                    Übungsfahrten{" "}
+                    Übungsstunden{" "}
                     <span className="text-xs text-[#757575] tabular-nums">
-                      ({effectiveLessons} × {formatEur(selectedClass.lessonPrice)})
+                      ({effectiveLessons} × {formatEur(selectedClass.lessonPrice)} / 45 Min.)
                     </span>
                   </dt>
                   <dd className="shrink-0 font-semibold text-[#ECF0F1] tabular-nums">

@@ -6,10 +6,12 @@ import { BRANCHES, SCHOOL_INFO } from "@/data/driving-school";
 export const metadata: Metadata = {
   title: "Impressum",
   description:
-    "Impressum und gesetzliche Pflichtangaben der Fahrschule Rohde, Inhaber Frank Wichmann, Edewecht.",
+    "Impressum und gesetzliche Pflichtangaben der Fahrschule Stefan Rohde, Leipzig-Engelsdorf.",
 };
 
 export default function ImpressumPage() {
+  const branch = BRANCHES[0];
+
   return (
     <div className="bg-[#ECF0F1] pb-20 pt-28 text-[#111111] sm:pt-32">
       <section className="px-4 sm:px-6 lg:px-8">
@@ -44,10 +46,10 @@ export default function ImpressumPage() {
             <div className="text-sm leading-relaxed text-[#111111]">
               <p className="font-bold">Hinweis: Website-Konzept</p>
               <p className="mt-1 text-[#757575]">
-                Diese Website ist ein Gestaltungsentwurf. Alle Preis-, Kurs- und
-                Terminangaben sind unverbindliche Beispiel-Richtwerte — verbindliche
-                Auskünfte erteilt Fahrschule Rohde unter {SCHOOL_INFO.phone}. Bitte prüfe
-                die Pflichtangaben vor der Veröffentlichung.
+                Diese Website ist ein Gestaltungsentwurf. Verbindliche Auskünfte zu
+                Kursen, Preisen und Terminen erteilt {SCHOOL_INFO.name} direkt unter{" "}
+                {SCHOOL_INFO.phone} oder per E-Mail an {SCHOOL_INFO.email}. Bitte prüfe
+                alle Pflichtangaben vor der Veröffentlichung.
               </p>
             </div>
           </div>
@@ -55,17 +57,17 @@ export default function ImpressumPage() {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <article className="rounded-[24px] bg-[#FFFFFF] p-6 shadow-xs sm:p-7">
               <h2 className="font-[family-name:var(--font-display)] text-2xl uppercase leading-[0.95] tracking-[-0.02em] text-[#111111]">
-                BETREIBER &amp; HAUPTSITZ
+                BETREIBER &amp; STANDORT
               </h2>
               <div className="mt-4 space-y-1 text-sm leading-relaxed text-[#111111]/85">
                 <p className="font-bold text-[#111111]">{SCHOOL_INFO.legalName}</p>
-                <p>{BRANCHES[0].street}</p>
+                <p>{branch.street}</p>
                 <p>
-                  {BRANCHES[0].postalCode} {BRANCHES[0].city}
+                  {branch.postalCode} {branch.city} ({branch.shortName})
                 </p>
                 <p className="pt-2">
                   <span className="text-[#757575]">Inhaber: </span>
-                  Frank Wichmann (Inhaber &amp; Ausbildungsfahrlehrer)
+                  {SCHOOL_INFO.owner} (Inhaber &amp; Fahrlehrer)
                 </p>
               </div>
             </article>
@@ -78,23 +80,31 @@ export default function ImpressumPage() {
                 <div>
                   <dt className="text-xs font-semibold text-[#757575]">Telefon</dt>
                   <dd className="font-bold tabular-nums text-[#111111]">
-                    {SCHOOL_INFO.phone}
+                    <a
+                      href={SCHOOL_INFO.phoneHref}
+                      className="hover:text-[#FE7D21]"
+                    >
+                      {SCHOOL_INFO.phone}
+                    </a>
                   </dd>
                 </div>
                 <div>
                   <dt className="text-xs font-semibold text-[#757575]">E-Mail</dt>
-                  <dd className="font-bold text-[#111111]">{SCHOOL_INFO.email}</dd>
+                  <dd className="font-bold text-[#111111]">
+                    <a
+                      href={`mailto:${SCHOOL_INFO.email}`}
+                      className="hover:text-[#FE7D21]"
+                    >
+                      {SCHOOL_INFO.email}
+                    </a>
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-xs font-semibold text-[#757575]">
-                    Weitere Standorte
+                    Website
                   </dt>
-                  <dd>
-                    {BRANCHES[1].shortName}: {BRANCHES[1].street},{" "}
-                    {BRANCHES[1].postalCode} {BRANCHES[1].city}
-                    <br />
-                    {BRANCHES[2].shortName}: {BRANCHES[2].street},{" "}
-                    {BRANCHES[2].postalCode} {BRANCHES[2].city}
+                  <dd className="font-semibold text-[#111111]">
+                    {SCHOOL_INFO.website}
                   </dd>
                 </div>
               </dl>
@@ -104,23 +114,13 @@ export default function ImpressumPage() {
           <div className="space-y-8 rounded-[24px] bg-[#FFFFFF] p-6 shadow-xs sm:p-8">
             <section>
               <h2 className="font-[family-name:var(--font-display)] text-2xl uppercase leading-[0.95] tracking-[-0.02em] text-[#111111]">
-                UMSATZSTEUER
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#757575]">
-                Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:{" "}
-                <strong className="text-[#111111]">{SCHOOL_INFO.vatId}</strong>. Website:{" "}
-                {SCHOOL_INFO.website}.
-              </p>
-            </section>
-
-            <section className="border-t border-black/10 pt-6">
-              <h2 className="font-[family-name:var(--font-display)] text-2xl uppercase leading-[0.95] tracking-[-0.02em] text-[#111111]">
                 ZUSTÄNDIGE AUFSICHTSBEHÖRDE (FAHRLG)
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#757575]">
                 Die Fahrschulerlaubnis richtet sich nach dem Fahrlehrergesetz (FahrlG).
-                Die zuständige Aufsichtsbehörde erfährst du auf Anfrage unter{" "}
-                {SCHOOL_INFO.phone}.
+                Zuständige Erlaubnis- und Aufsichtsbehörde ist die Stadt Leipzig,
+                Ordnungsamt / Fahrerlaubnisbehörde. Weitere Angaben erhältst du auf
+                Anfrage unter {SCHOOL_INFO.phone}.
               </p>
             </section>
 
@@ -140,9 +140,8 @@ export default function ImpressumPage() {
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#757575]">
                 Die Inhalte dieser Website wurden mit Sorgfalt erstellt. Alle Preis-,
-                Kurs- und Terminangaben dienen ausschließlich der Veranschaulichung
-                (unverbindliche Beispiel-Richtwerte) und stellen kein rechtlich bindendes
-                Angebot dar.
+                Kurs- und Terminangaben dienen der Orientierung (unverbindliche
+                Beispiel-Richtwerte) und stellen kein rechtlich bindendes Angebot dar.
               </p>
             </section>
           </div>

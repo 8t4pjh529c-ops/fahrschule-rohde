@@ -9,7 +9,7 @@ const DECK_ITEMS = TESTIMONIALS.slice(0, 5);
 const FAN_ANGLES = [0, -4, 3, -2, 4] as const;
 
 function getBranchShortName(branchId: string): string {
-  return BRANCHES.find((b) => b.id === branchId)?.shortName ?? "Ammerland";
+  return BRANCHES.find((b) => b.id === branchId)?.shortName ?? "Leipzig-Engelsdorf";
 }
 
 export function Two26TestimonialDeck() {

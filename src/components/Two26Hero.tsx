@@ -7,21 +7,21 @@ import { useContactOverlay } from "@/components/OverlayProvider";
 
 const HERO_PILLS = [
   {
-    text: "3 Standorte",
+    text: "Leipzig-Engelsdorf",
     rotate: -8,
     className:
       "-top-3 left-2 sm:top-1 sm:left-[8%] lg:left-[12%]",
     delay: 0.18,
   },
   {
-    text: "B197 · A · BE · T",
+    text: "B197 · B · A · BE",
     rotate: 5,
     className:
       "top-[44%] -right-1 sm:top-[42%] sm:right-[6%] lg:right-[11%]",
     delay: 0.32,
   },
   {
-    text: "Kein Fahrlehrer-Blabla",
+    text: "1:1 mit Stefan Rohde",
     rotate: -3,
     className:
       "-bottom-4 left-1/2 -translate-x-1/2 sm:left-[24%] sm:translate-x-0",
@@ -30,7 +30,7 @@ const HERO_PILLS = [
 ] as const;
 
 const WAVE_MARQUEE_TEXT =
-  "FRIEDRICHSFEHN · EDEWECHT · OLDENBURG-EVERSTEN · KLASSE B197 · MOTORRAD · ASF · FRIEDRICHSFEHN · EDEWECHT · OLDENBURG-EVERSTEN · KLASSE B197 · MOTORRAD · ASF · FRIEDRICHSFEHN · EDEWECHT · OLDENBURG-EVERSTEN · KLASSE B197 · MOTORRAD · ASF · ";
+  "LEIPZIG-ENGELSDORF · ENGELSDORFER STR. 263 · PKW 75 € / 45 MIN. · B197 · MOTORRAD · ANHÄNGER · LEIPZIG-ENGELSDORF · ENGELSDORFER STR. 263 · PKW 75 € / 45 MIN. · B197 · MOTORRAD · ANHÄNGER · LEIPZIG-ENGELSDORF · ENGELSDORFER STR. 263 · PKW 75 € / 45 MIN. · B197 · MOTORRAD · ANHÄNGER · ";
 
 export function Two26Hero() {
   const { openOverlay } = useContactOverlay();
@@ -49,7 +49,7 @@ export function Two26Hero() {
   return (
     <section
       ref={heroRef}
-      aria-label="Willkommen bei Fahrschule Rohde"
+      aria-label="Willkommen bei Fahrschule Stefan Rohde"
       className="relative flex min-h-[92vh] flex-col justify-between overflow-x-clip bg-[#ECF0F1] pt-28 pb-0"
     >
       {/* Left bleeding SVG ribbon stroke */}
@@ -107,7 +107,7 @@ export function Two26Hero() {
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="mb-6 text-center text-xs font-bold uppercase tracking-[0.22em] text-[#757575]"
         >
-          Fahrschule Rohde · Ammerland &amp; Oldenburg
+          Fahrschule Stefan Rohde · Leipzig-Engelsdorf
         </motion.p>
 
         {/* Massive 2-line display headline + stamped tilted pills */}
@@ -181,7 +181,7 @@ export function Two26Hero() {
                 B197
               </p>
               <p className="mt-1 text-[11px] font-bold uppercase tracking-wide text-[#111111]/85">
-                Schaltkompetenz
+                75 € / 45 Min.
               </p>
             </div>
           </motion.div>
@@ -219,7 +219,7 @@ export function Two26Hero() {
               />
             </svg>
             <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#757575]">
-              Ammerland · Oldenburg
+              Leipzig · Engelsdorf
             </p>
           </motion.div>
 
@@ -234,15 +234,15 @@ export function Two26Hero() {
                 Theorie
               </span>
               <span className="rounded-full bg-[#FFFFFF]/15 px-2 py-0.5 text-[10px] font-semibold text-[#FFFFFF]">
-                Mo – Do
+                Mo &amp; Mi
               </span>
             </div>
             <div className="mt-4">
               <p className="font-display text-4xl leading-none tracking-tight text-[#FE7D21] sm:text-5xl">
-                19:00
+                18:30
               </p>
               <p className="mt-1 text-[11px] font-semibold uppercase tracking-wide text-[#FFFFFF]/80">
-                3 Standorte · Abends
+                Engelsdorf · Abends
               </p>
             </div>
           </motion.div>

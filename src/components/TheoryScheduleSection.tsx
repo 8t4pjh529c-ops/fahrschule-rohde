@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
   Clock,
@@ -12,26 +11,13 @@ import {
 } from "lucide-react";
 import {
   BRANCHES,
+  SCHOOL_INFO,
   THEORY_SCHEDULE,
-  type Branch,
-  type BranchId,
 } from "@/data/driving-school";
 import { useContactOverlay } from "@/components/OverlayProvider";
 import { LiveOpenBadge } from "@/components/LiveOpenBadge";
 
-type BranchFilter = "alle" | BranchId;
 type TopicFilter = "alle" | "grundstoff" | "motorrad";
-
-const BRANCH_BY_ID = new Map<BranchId, Branch>(
-  BRANCHES.map((branch) => [branch.id, branch]),
-);
-
-const BRANCH_TABS: { id: BranchFilter; label: string }[] = [
-  { id: "alle", label: "Alle Standorte" },
-  { id: "friedrichsfehn", label: "Friedrichsfehn" },
-  { id: "edewecht", label: "Edewecht" },
-  { id: "eversten", label: "Oldenburg-Eversten" },
-];
 
 const TOPIC_TABS: { id: TopicFilter; label: string }[] = [
   { id: "alle", label: "Alle" },
@@ -40,21 +26,16 @@ const TOPIC_TABS: { id: TopicFilter; label: string }[] = [
 ];
 
 export function TheoryScheduleSection() {
-  const prefersReducedMotion = useReducedMotion();
   const { openOverlay } = useContactOverlay();
-  const [branchFilter, setBranchFilter] = useState<BranchFilter>("alle");
   const [topicFilter, setTopicFilter] = useState<TopicFilter>("alle");
+  const branch = BRANCHES[0];
 
   const filteredSessions = THEORY_SCHEDULE.filter((session) => {
-    const matchesBranch =
-      branchFilter === "alle" || session.branchId === branchFilter;
-    const matchesTopic =
-      topicFilter === "alle"
-        ? true
-        : topicFilter === "motorrad"
-          ? Boolean(session.isMotorcycleExtra)
-          : !session.isMotorcycleExtra;
-    return matchesBranch && matchesTopic;
+    return topicFilter === "alle"
+      ? true
+      : topicFilter === "motorrad"
+        ? Boolean(session.isMotorcycleExtra)
+        : !session.isMotorcycleExtra;
   });
 
   return (
@@ -69,7 +50,7 @@ export function TheoryScheduleSection() {
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-3">
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#FE7D21]">
-                THEORIEZEITEN
+                THEORIEZEITEN · LEIPZIG-ENGELSDORF
               </p>
               <LiveOpenBadge />
             </div>
@@ -78,12 +59,19 @@ export function TheoryScheduleSection() {
               <span className="block text-[#FE7D21]">OHNE EINSCHLAFEN.</span>
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#757575] sm:text-base">
-              Friedrichsfehn: <strong className="text-[#111111]">Mo &amp; Mi</strong> ·
-              Edewecht &amp; Oldenburg-Eversten:{" "}
-              <strong className="text-[#111111]">Di &amp; Do</strong> — Theorie jeweils{" "}
-              <strong className="text-[#111111] tabular-nums">19:00 – 20:30 Uhr</strong>,
-              Anmeldung &amp; Service vorab{" "}
-              <strong className="text-[#111111] tabular-nums">17:00 – 19:00 Uhr</strong>.
+              In der{" "}
+              <strong className="text-[#111111]">
+                Engelsdorfer Str. 263, 04319 Leipzig
+              </strong>
+              : Theorieunterricht{" "}
+              <strong className="text-[#111111] tabular-nums">
+                Mo &amp; Mi · 18:30 – 20:00 Uhr
+              </strong>
+              , Anmeldung &amp; Service{" "}
+              <strong className="text-[#111111] tabular-nums">
+                Mo &amp; Mi · 17:00 – 19:00 Uhr
+              </strong>{" "}
+              (und telefonisch nach Vereinbarung).
             </p>
           </div>
 
@@ -93,50 +81,30 @@ export function TheoryScheduleSection() {
           </p>
         </div>
 
-        {/* Filter Bar */}
+        {/* Single-Location Info + Topic Filter Bar */}
         <div className="mt-10 flex flex-col gap-4 rounded-[20px] bg-[#FFFFFF] p-4 shadow-[0_8px_28px_rgba(17,17,17,0.04)] ring-1 ring-[#111111]/8 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-          {/* Branch Switcher with sliding layoutId */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-xs font-bold uppercase tracking-wider text-[#757575]">
-              Standort:
+          {/* Location & Maps Link */}
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#ECF0F1] px-3.5 py-1.5 text-xs font-bold text-[#111111]">
+              <MapPin
+                className="h-3.5 w-3.5 shrink-0 text-[#FE7D21]"
+                aria-hidden="true"
+              />
+              <span>
+                Leipzig-Engelsdorf · {branch.street}, {branch.postalCode}{" "}
+                {branch.city}
+              </span>
             </span>
-            <div
-              role="tablist"
-              aria-label="Standort auswählen"
-              className="inline-flex max-w-full flex-wrap gap-1 rounded-full bg-[#E2E7E9] p-1"
+
+            <a
+              href={branch.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-full bg-[#111111] px-3.5 py-1.5 text-xs font-bold text-[#FFFFFF] transition-colors hover:bg-[#FE7D21] hover:text-[#111111]"
             >
-              {BRANCH_TABS.map((tab) => {
-                const isActive = branchFilter === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setBranchFilter(tab.id)}
-                    className={`relative rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FE7D21] sm:text-xs ${
-                      isActive
-                        ? "text-[#111111]"
-                        : "text-[#111111]/70 hover:text-[#111111]"
-                    }`}
-                  >
-                    {isActive ? (
-                      <motion.span
-                        layoutId="two26-branch-pill"
-                        transition={
-                          prefersReducedMotion
-                            ? { duration: 0 }
-                            : { type: "spring", stiffness: 380, damping: 32 }
-                        }
-                        className="absolute inset-0 rounded-full bg-[#FE7D21]"
-                        aria-hidden="true"
-                      />
-                    ) : null}
-                    <span className="relative z-10">{tab.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+              <span>Route planen</span>
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
 
           {/* Topic Filter */}
@@ -178,7 +146,6 @@ export function TheoryScheduleSection() {
           className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2"
         >
           {filteredSessions.map((session) => {
-            const branch = BRANCH_BY_ID.get(session.branchId);
             const isScarce = session.availableSeats <= 3;
 
             return (
@@ -251,7 +218,7 @@ export function TheoryScheduleSection() {
                       className="h-3.5 w-3.5 shrink-0 text-[#FE7D21]"
                       aria-hidden="true"
                     />
-                    {branch ? branch.shortName : session.branchId}
+                    {branch.shortName}
                   </span>
                   <span className="inline-flex items-center gap-1.5 font-medium text-[#757575]">
                     <User
@@ -271,16 +238,21 @@ export function TheoryScheduleSection() {
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FE7D21]/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#FE7D21]">
               <Flame className="h-3.5 w-3.5" aria-hidden="true" />
-              ASF &amp; Beratung
+              ASF &amp; Persönliche Beratung
             </span>
             <h3 className="mt-3 font-display text-2xl uppercase tracking-wide text-[#ECF0F1] sm:text-3xl">
-              ASF-Seminare &amp; persönliche Beratung
+              Fragen zu Terminen, B197 oder ASF?
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#ECF0F1]/75 sm:text-base">
-              Aufbauseminare für Fahranfänger (ASF) und FES leiten Frank Wichmann
-              und Nils Becker. Termine und Fragen direkt telefonisch unter{" "}
-              <strong className="text-[#ECF0F1] tabular-nums">04486 / 8334</strong>{" "}
-              oder zu den Service-Zeiten von 17:00 – 19:00 Uhr vor Ort.
+              Sprich Stefan Rohde direkt telefonisch unter{" "}
+              <a
+                href={SCHOOL_INFO.phoneHref}
+                className="font-bold text-[#ECF0F1] underline decoration-[#FE7D21] underline-offset-2 tabular-nums hover:text-[#FE7D21]"
+              >
+                {SCHOOL_INFO.phone}
+              </a>{" "}
+              an oder komm montags &amp; mittwochs von 17:00 – 19:00 Uhr in die{" "}
+              <strong className="text-[#ECF0F1]">Engelsdorfer Str. 263</strong>.
             </p>
           </div>
 

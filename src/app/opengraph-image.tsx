@@ -8,7 +8,7 @@ export const size = {
 export const contentType = "image/png";
 
 export const alt =
-  "Fahrschule Rohde — Friedrichsfehn, Edewecht & Oldenburg-Eversten";
+  "Fahrschule Stefan Rohde — Leipzig-Engelsdorf (Engelsdorfer Str. 263)";
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -49,7 +49,7 @@ export default function OpenGraphImage() {
               textTransform: "uppercase",
             }}
           >
-            FAHRSCHULE ROHDE · AMMERLAND &amp; OLDENBURG
+            FAHRSCHULE STEFAN ROHDE · LEIPZIG-ENGELSDORF
           </div>
           <div
             style={{
@@ -62,7 +62,7 @@ export default function OpenGraphImage() {
               fontWeight: 800,
             }}
           >
-            04486 / 8334
+            0173 / 3701144
           </div>
         </div>
 
@@ -119,11 +119,11 @@ export default function OpenGraphImage() {
               color: "#111111",
             }}
           >
-            <span>Friedrichsfehn</span>
+            <span>Engelsdorfer Str. 263</span>
             <span style={{ color: "#FE7D21" }}>·</span>
-            <span>Edewecht</span>
+            <span>04319 Leipzig</span>
             <span style={{ color: "#FE7D21" }}>·</span>
-            <span>Oldenburg-Eversten</span>
+            <span>PKW 75 € / 45 Min.</span>
           </div>
           <div
             style={{
@@ -132,7 +132,7 @@ export default function OpenGraphImage() {
               color: "#757575",
             }}
           >
-            B197 · B · A · B196 · BE · T · ASF
+            B197 · B · A · B196 · BE · ASF
           </div>
         </div>
       </div>

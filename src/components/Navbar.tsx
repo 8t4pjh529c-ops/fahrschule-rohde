@@ -97,7 +97,7 @@ export function Navbar() {
           <div className="pointer-events-auto flex items-center lg:hidden">
             <Link
               href="/"
-              aria-label="Fahrschule Rohde Startseite"
+              aria-label="Fahrschule Stefan Rohde Startseite"
               className="inline-flex items-center rounded-full bg-[#ECF0F1]/90 px-3 py-1.5 backdrop-blur-md"
             >
               <RohdeWordmarkOrange />
@@ -108,7 +108,7 @@ export function Navbar() {
           <div className="pointer-events-auto hidden lg:flex lg:items-center lg:justify-center">
             <Link
               href="/"
-              aria-label="Fahrschule Rohde Startseite"
+              aria-label="Fahrschule Stefan Rohde Startseite"
               className="inline-flex items-center rounded-full bg-[#ECF0F1]/85 px-3.5 py-1.5 backdrop-blur-md"
             >
               <RohdeWordmarkOrange />
@@ -119,7 +119,7 @@ export function Navbar() {
           <div className="pointer-events-auto flex items-center gap-3">
             <div className="hidden flex-col items-end rounded-full bg-[#ECF0F1]/85 px-3.5 py-1.5 leading-tight text-[#111111] backdrop-blur-md xl:flex">
               <span className="text-[11px] font-bold uppercase tracking-wider">
-                Mo–Do
+                Mo &amp; Mi
               </span>
               <span className="text-xs font-semibold tabular-nums text-[#111111]/80">
                 17:00 – 19:00
@@ -178,7 +178,7 @@ export function Navbar() {
               <Link
                 href="/"
                 onClick={() => setIsMobileOpen(false)}
-                aria-label="Fahrschule Rohde Startseite"
+                aria-label="Fahrschule Stefan Rohde Startseite"
               >
                 <RohdeWordmarkOrange />
               </Link>
@@ -216,7 +216,7 @@ export function Navbar() {
 
             <div className="space-y-4 border-t border-black/10 pt-5">
               <div className="flex items-center justify-between text-xs font-semibold text-[#757575]">
-                <span>Anmeldung &amp; Service: Mo–Do 17:00 – 19:00</span>
+                <span>Anmeldung &amp; Service: Mo &amp; Mi 17:00 – 19:00</span>
                 <a
                   href={SCHOOL_INFO.phoneHref}
                   className="font-bold tabular-nums text-[#111111]"

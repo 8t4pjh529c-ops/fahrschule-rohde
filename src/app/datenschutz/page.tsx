@@ -6,7 +6,7 @@ import { BRANCHES, SCHOOL_INFO } from "@/data/driving-school";
 export const metadata: Metadata = {
   title: "Datenschutz",
   description:
-    "Datenschutzhinweise gemäß DSGVO für die Website der Fahrschule Rohde, Edewecht.",
+    "Datenschutzhinweise gemäß DSGVO für die Website der Fahrschule Stefan Rohde, Leipzig-Engelsdorf.",
 };
 
 export default function DatenschutzPage() {
@@ -68,8 +68,6 @@ export default function DatenschutzPage() {
                 Telefon: {SCHOOL_INFO.phone}
                 <br />
                 E-Mail: {SCHOOL_INFO.email}
-                <br />
-                USt-IdNr.: {SCHOOL_INFO.vatId}
               </address>
             </section>
 
@@ -91,7 +89,7 @@ export default function DatenschutzPage() {
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#757575]">
                 Angaben aus dem Kostenrechner und der unverbindlichen Voranmeldung (Name,
-                Kontaktdaten, Wunsch-Standort, Führerscheinklasse) würden im realen
+                Kontaktdaten, Führerscheinklasse) würden im realen
                 Betrieb ausschließlich zur Bearbeitung deiner Anfrage und zur
                 vorvertraglichen Beratung gemäß Art. 6 Abs. 1 lit. b DSGVO genutzt. In
                 dieser Version werden Formulardaten nicht dauerhaft gespeichert. Die
@@ -120,8 +118,8 @@ export default function DatenschutzPage() {
                 (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung
                 (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) sowie Widerspruch
                 gegen die Verarbeitung (Art. 21 DSGVO). Zudem besteht ein Beschwerderecht
-                bei der zuständigen Datenschutz-Aufsichtsbehörde (Die Landesbeauftragte
-                für den Datenschutz Niedersachsen).
+                bei der zuständigen Datenschutz-Aufsichtsbehörde (Sächsische
+                Datenschutz- und Transparenzbeauftragte).
               </p>
             </section>
           </div>
