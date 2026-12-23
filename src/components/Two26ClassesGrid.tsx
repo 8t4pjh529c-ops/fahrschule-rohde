@@ -468,9 +468,6 @@ export function Two26ClassesGrid() {
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#FE7D21]">
               FÜHRERSCHEINKLASSEN
             </p>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#757575] tabular-nums">
-              {visibleClasses.length} von {LICENSE_CLASSES.length} Klassen
-            </p>
           </div>
 
           <h2 className="mt-5 text-center font-display text-[clamp(3.25rem,11vw,7.75rem)] uppercase leading-[0.88] tracking-tight text-[#111111]">
