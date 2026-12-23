@@ -182,19 +182,19 @@ export function Footer() {
           </div>
 
           <svg
-            viewBox="0 0 1160 158"
+            viewBox="0 0 1260 158"
             preserveAspectRatio="xMidYMax meet"
             className="block w-full select-none text-[#ECF0F1]"
             role="img"
             aria-label="FAHRSCHULE ROHDE"
           >
             <text
-              x="580"
+              x="630"
               y="146"
               textAnchor="middle"
               fill="currentColor"
               fontFamily="var(--font-display), Impact, sans-serif"
-              fontSize="168"
+              fontSize="154"
               letterSpacing="1"
             >
               FAHRSCHULE ROHDE
