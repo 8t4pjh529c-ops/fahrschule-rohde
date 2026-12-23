@@ -12,6 +12,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useContactOverlay } from "@/components/OverlayProvider";
+import { BrandConfettiBurst } from "@/components/MotionPrimitives";
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -358,8 +359,11 @@ export function MiniTheoryQuizSection() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-                    className="py-4"
+                    className="relative py-4"
                   >
+                    {score === QUIZ_QUESTIONS.length ? (
+                      <BrandConfettiBurst />
+                    ) : null}
                     <div className="inline-flex items-center gap-2 rounded-full bg-[#FE7D21] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#111111]">
                       <Award className="h-4 w-4" aria-hidden="true" />
                       {resultMeta.badge}

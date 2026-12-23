@@ -19,6 +19,7 @@ import {
   type LicenseClass,
 } from "@/data/driving-school";
 import { useContactOverlay } from "@/components/OverlayProvider";
+import { AnimatedEuro } from "@/components/MotionPrimitives";
 
 const EUR_FORMATTER = new Intl.NumberFormat("de-DE", {
   style: "currency",
@@ -163,7 +164,7 @@ export function CostCalculatorSection() {
                 {!isFlatRateCourse ? ` · ${practiceLessons} Fahrten` : " · Paket"}
               </p>
               <p className="font-display text-2xl uppercase leading-none text-[#FE7D21] tabular-nums">
-                ≈ {formatEur(totalEstimate)}
+                <AnimatedEuro value={totalEstimate} prefix="≈ " />
               </p>
             </div>
             <a
@@ -569,7 +570,7 @@ export function CostCalculatorSection() {
                   </p>
                 </div>
                 <p className="font-display text-4xl uppercase leading-none text-[#FE7D21] tabular-nums sm:text-5xl">
-                  {formatEur(totalEstimate)}
+                  <AnimatedEuro value={totalEstimate} />
                 </p>
               </div>
 

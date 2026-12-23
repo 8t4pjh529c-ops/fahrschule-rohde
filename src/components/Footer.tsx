@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { BRANCHES, SCHOOL_INFO } from "@/data/driving-school";
 import { useContactOverlay } from "@/components/OverlayProvider";
+import { ArrowWipeBadge } from "@/components/MotionPrimitives";
 
 const FOOTER_NAV_LINKS = [
   { label: "Klassen", href: "/#klassen" },
@@ -52,15 +53,10 @@ export function Footer() {
               <button
                 type="button"
                 onClick={() => openOverlay()}
-                className="group inline-flex h-14 items-center gap-3.5 rounded-full bg-[#111111] py-2 pl-7 pr-2 text-base font-semibold text-[#FFFFFF] shadow-md transition-colors hover:bg-[#1E1E1E] focus-visible:outline-[#111111]"
+                className="group inline-flex h-14 cursor-pointer items-center gap-3.5 rounded-full bg-[#111111] py-2 pl-7 pr-2 text-base font-semibold text-[#FFFFFF] shadow-md transition-colors hover:bg-[#1E1E1E] focus-visible:outline-[#111111]"
               >
                 <span>Jetzt starten</span>
-                <span
-                  aria-hidden="true"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#FE7D21] text-[#111111] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                >
-                  <ArrowUpRight className="h-5 w-5 stroke-[2.5]" />
-                </span>
+                <ArrowWipeBadge size="lg" />
               </button>
             </div>
 

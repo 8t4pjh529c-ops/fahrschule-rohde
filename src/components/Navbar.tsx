@@ -6,6 +6,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { SCHOOL_INFO } from "@/data/driving-school";
 import { useContactOverlay } from "@/components/OverlayProvider";
+import { ArrowWipeBadge } from "@/components/MotionPrimitives";
 
 const PILL_NAV_LINKS = [
   { id: "klassen", label: "Klassen", href: "/#klassen" },
@@ -177,15 +178,10 @@ export function Navbar() {
             <button
               type="button"
               onClick={handleOpenContact}
-              className="group hidden h-11 items-center gap-2.5 rounded-full bg-[#111111] py-1.5 pl-5 pr-1.5 text-sm font-semibold text-[#FFFFFF] shadow-sm transition-colors hover:bg-[#1E1E1E] lg:inline-flex"
+              className="group hidden h-11 cursor-pointer items-center gap-2.5 rounded-full bg-[#111111] py-1.5 pl-5 pr-1.5 text-sm font-semibold text-[#FFFFFF] shadow-sm transition-colors hover:bg-[#1E1E1E] lg:inline-flex"
             >
               <span>Jetzt starten</span>
-              <span
-                aria-hidden="true"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#FE7D21] text-[#111111] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              >
-                <ArrowUpRight className="h-4 w-4 stroke-[2.5]" />
-              </span>
+              <ArrowWipeBadge size="sm" />
             </button>
 
             {/* Mobile Square Toggle Button with 2px solid #FE7D21 border */}

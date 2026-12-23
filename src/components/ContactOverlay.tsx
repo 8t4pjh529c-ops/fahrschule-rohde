@@ -22,6 +22,7 @@ import {
   type LicenseClass,
 } from "@/data/driving-school";
 import { useContactOverlay } from "@/components/OverlayProvider";
+import { BrandConfettiBurst } from "@/components/MotionPrimitives";
 
 type WizardStep = 1 | 2 | 3;
 type CourseFormat = "regulaer" | "kompakt";
@@ -305,7 +306,8 @@ export function ContactOverlay() {
               <div className="lg:col-span-6">
                 <div className="rounded-[24px] bg-[#FFFFFF] p-5 text-[#111111] shadow-[0_24px_60px_rgba(17,17,17,0.18)] sm:p-8">
                   {bookingRef ? (
-                    <div className="space-y-6 py-2">
+                    <div className="relative space-y-6 py-2">
+                      <BrandConfettiBurst />
                       <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#FE7D21]/15 text-[#FE7D21]">
                         <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                       </div>

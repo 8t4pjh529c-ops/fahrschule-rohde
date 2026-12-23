@@ -2,8 +2,9 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useContactOverlay } from "@/components/OverlayProvider";
+import { ArrowWipeBadge } from "@/components/MotionPrimitives";
 
 const HERO_PILLS = [
   {
@@ -298,12 +299,10 @@ export function Two26Hero() {
           <button
             type="button"
             onClick={() => openOverlay()}
-            className="group inline-flex cursor-pointer items-center gap-3 rounded-full bg-[#111111] py-2 pr-2 pl-6 text-sm font-bold text-[#FFFFFF] shadow-md transition-colors hover:bg-[#FE7D21] sm:text-base"
+            className="group inline-flex cursor-pointer items-center gap-3 rounded-full bg-[#111111] py-2 pr-2 pl-6 text-sm font-bold text-[#FFFFFF] shadow-md transition-colors hover:bg-[#1E1E1E] sm:text-base"
           >
             <span>Jetzt starten</span>
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#FE7D21] text-[#111111] transition-transform duration-200 group-hover:rotate-12 group-hover:bg-[#111111] group-hover:text-[#FFFFFF]">
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </span>
+            <ArrowWipeBadge size="md" />
           </button>
 
           <a

@@ -133,6 +133,8 @@ const MILESTONES: Milestone[] = [
 
 export function Two26WindingRoad() {
   const roadRef = useRef<HTMLDivElement>(null);
+  const measurePathRef = useRef<SVGPathElement>(null);
+  const naviPinRef = useRef<SVGGElement>(null);
   const maskId = useId();
   const [dims, setDims] = useState({ w: 1000, h: 1400 });
 
@@ -169,6 +171,39 @@ export function Two26WindingRoad() {
 
   const roadDashOffset = useTransform(smoothProgress, [0, 1], [1000, 0]);
   const roadOpacity = useTransform(smoothProgress, [0, 0.01], [0, 1]);
+
+  // 60fps direct SVG transform update for the tangential navigation arrow riding the road tip
+  useEffect(() => {
+    const updateNaviPin = (progress: number) => {
+      const pathEl = measurePathRef.current;
+      const pinEl = naviPinRef.current;
+      if (!pathEl || !pinEl) return;
+
+      const clamped = Math.max(0, Math.min(1, progress));
+      if (clamped < 0.015 || clamped > 0.992) {
+        pinEl.style.opacity = "0";
+        return;
+      }
+
+      const totalLength = pathEl.getTotalLength();
+      if (totalLength <= 0) return;
+
+      const dist = clamped * totalLength;
+      const pt = pathEl.getPointAtLength(dist);
+      const ahead = pathEl.getPointAtLength(Math.min(totalLength, dist + 4));
+      const angleDeg =
+        (Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * 180) / Math.PI;
+
+      pinEl.style.opacity = "1";
+      pinEl.setAttribute(
+        "transform",
+        `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${angleDeg.toFixed(1)})`,
+      );
+    };
+
+    updateNaviPin(smoothProgress.get());
+    return smoothProgress.on("change", updateNaviPin);
+  }, [smoothProgress, roadPath]);
 
   return (
     <section
@@ -226,8 +261,9 @@ export function Two26WindingRoad() {
                 </mask>
               </defs>
 
-              {/* Subtle unfilled road preview track */}
+              {/* Subtle unfilled road preview track (also used to sample exact tangent points) */}
               <path
+                ref={measurePathRef}
                 d={roadPath}
                 stroke="rgba(117, 117, 117, 0.14)"
                 strokeWidth="30"
@@ -271,6 +307,25 @@ export function Two26WindingRoad() {
                   strokeWidth="2.6"
                   strokeLinecap="butt"
                   strokeDasharray="16 14"
+                />
+              </g>
+
+              {/* Tangential #FE7D21 Navigation Arrow riding the exact leading edge of the road */}
+              <g
+                ref={naviPinRef}
+                style={{ opacity: 0, transition: "opacity 160ms ease-out" }}
+              >
+                <circle
+                  cx="0"
+                  cy="0"
+                  r="16"
+                  fill="#FE7D21"
+                  stroke="#FFFFFF"
+                  strokeWidth="3"
+                />
+                <path
+                  d="M -4 -6 L 7 0 L -4 6 L -1.5 0 Z"
+                  fill="#111111"
                 />
               </g>
             </svg>
