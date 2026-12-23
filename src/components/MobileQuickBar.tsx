@@ -9,6 +9,7 @@ import { useContactOverlay } from "@/components/OverlayProvider";
 export function MobileQuickBar() {
   const { isOpen, openOverlay } = useContactOverlay();
   const [hasScrolledPastHero, setHasScrolledPastHero] = useState(false);
+  const [isFooterVisible, setIsFooterVisible] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -16,10 +17,26 @@ export function MobileQuickBar() {
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+
+    const footerEl = document.querySelector("footer");
+    let observer: IntersectionObserver | null = null;
+    if (footerEl) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          setIsFooterVisible(Boolean(entry?.isIntersecting));
+        },
+        { threshold: 0.08 },
+      );
+      observer.observe(footerEl);
+    }
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      observer?.disconnect();
+    };
   }, []);
 
-  const visible = hasScrolledPastHero && !isOpen;
+  const visible = hasScrolledPastHero && !isFooterVisible && !isOpen;
 
   return (
     <AnimatePresence>

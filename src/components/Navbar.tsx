@@ -8,11 +8,11 @@ import { SCHOOL_INFO } from "@/data/driving-school";
 import { useContactOverlay } from "@/components/OverlayProvider";
 
 const PILL_NAV_LINKS = [
-  { label: "Klassen", href: "/#klassen" },
-  { label: "Ablauf", href: "/#ablauf" },
-  { label: "Rechner", href: "/#kostenrechner" },
-  { label: "Theorie", href: "/#theorieplan" },
-  { label: "FAQ", href: "/#faq" },
+  { id: "klassen", label: "Klassen", href: "/#klassen" },
+  { id: "ablauf", label: "Ablauf", href: "/#ablauf" },
+  { id: "kostenrechner", label: "Rechner", href: "/#kostenrechner" },
+  { id: "theorieplan", label: "Theorie", href: "/#theorieplan" },
+  { id: "faq", label: "FAQ", href: "/#faq" },
 ] as const;
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -20,13 +20,13 @@ const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 function RohdeWordmarkOrange() {
   return (
     <svg
-      viewBox="0 0 184 36"
-      className="h-7 w-auto text-[#FE7D21] transition-transform duration-200 hover:scale-[1.03] sm:h-8"
+      viewBox="0 0 112 36"
+      className="h-6 w-auto text-[#FE7D21] transition-transform duration-200 hover:scale-[1.03] sm:h-7"
       role="img"
       aria-label="ROHDE"
     >
       <text
-        x="92"
+        x="56"
         y="30"
         textAnchor="middle"
         fill="currentColor"
@@ -44,8 +44,42 @@ export function Navbar() {
   const { openOverlay } = useContactOverlay();
   const prefersReducedMotion = useReducedMotion();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const sectionIds = PILL_NAV_LINKS.map((item) => item.id);
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.05, 0.2, 0.5] },
+    );
+
+    elements.forEach((el) => observer.observe(el));
+
+    const handleTopReset = () => {
+      if (window.scrollY < 320) setActiveSection(null);
+    };
+    window.addEventListener("scroll", handleTopReset, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", handleTopReset);
+    };
+  }, []);
 
   useEffect(() => {
     if (!isMobileOpen) return;
@@ -77,28 +111,42 @@ export function Navbar() {
     <>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 py-4 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4">
-          {/* Left: Detached White Pill Links (Desktop) */}
+          {/* Left: Detached White Pill Links with Scroll-Spy (Desktop) */}
           <nav
             aria-label="Hauptnavigation"
             className="pointer-events-auto hidden items-center gap-1.5 lg:flex"
           >
-            {PILL_NAV_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="inline-flex h-10 items-center rounded-full bg-[#FFFFFF]/95 px-4 text-xs font-semibold tracking-tight text-[#111111] shadow-sm backdrop-blur-md transition-colors hover:bg-[#111111] hover:text-[#FFFFFF]"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {PILL_NAV_LINKS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-xs font-semibold tracking-tight shadow-sm backdrop-blur-md transition-colors ${
+                    isActive
+                      ? "bg-[#111111] text-[#FFFFFF]"
+                      : "bg-[#FFFFFF]/95 text-[#111111] hover:bg-[#111111] hover:text-[#FFFFFF]"
+                  }`}
+                >
+                  {isActive ? (
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-[#FE7D21]"
+                    />
+                  ) : null}
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
-          {/* Left Spacer / Mobile Brand on < lg */}
+          {/* Left Compact Mobile Brand on < lg */}
           <div className="pointer-events-auto flex items-center lg:hidden">
             <Link
               href="/"
               aria-label="Fahrschule Stefan Rohde Startseite"
-              className="inline-flex items-center rounded-full bg-[#ECF0F1]/90 px-3 py-1.5 backdrop-blur-md"
+              className="inline-flex items-center rounded-full bg-[#ECF0F1]/90 px-3 py-1.5 shadow-xs backdrop-blur-md"
             >
               <RohdeWordmarkOrange />
             </Link>

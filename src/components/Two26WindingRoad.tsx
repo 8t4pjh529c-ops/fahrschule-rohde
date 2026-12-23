@@ -304,7 +304,7 @@ export function Two26WindingRoad() {
                   >
                     <span
                       style={{ paintOrder: "stroke fill", WebkitTextStroke: "6px #ECF0F1" }}
-                      className="font-display text-[clamp(2.2rem,5.8vw,4.5rem)] uppercase leading-[0.94] tracking-[-0.02em] text-[#FE7D21]"
+                      className="font-display text-[clamp(2.2rem,5.8vw,4.5rem)] uppercase leading-[1.06] tracking-[-0.02em] text-[#FE7D21]"
                     >
                       {item.leftTitle}
                     </span>

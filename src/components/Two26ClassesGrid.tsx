@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Check, Clock } from "lucide-react";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Check, ChevronDown, Clock, Sparkles } from "lucide-react";
 import {
   LICENSE_CLASSES,
   type LicenseCategoryId,
@@ -449,11 +449,43 @@ export function Two26ClassesGrid() {
   const prefersReducedMotion = useReducedMotion();
   const { openOverlay } = useContactOverlay();
   const [activeFilter, setActiveFilter] = useState<FilterId>("alle");
+  const [activeSlide, setActiveSlide] = useState<number>(0);
+  const [showCompare, setShowCompare] = useState<boolean>(false);
+  const carouselRef = useRef<HTMLDivElement | null>(null);
 
   const visibleClasses =
     activeFilter === "alle"
       ? LICENSE_CLASSES
       : LICENSE_CLASSES.filter((item) => item.category === activeFilter);
+
+  const handleFilterChange = (nextFilter: FilterId) => {
+    setActiveFilter(nextFilter);
+    setActiveSlide(0);
+    carouselRef.current?.scrollTo({ left: 0, behavior: "smooth" });
+  };
+
+  const handleCarouselScroll = () => {
+    const el = carouselRef.current;
+    if (!el || visibleClasses.length <= 1) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll <= 0) return;
+    const progress = el.scrollLeft / maxScroll;
+    const idx = Math.round(progress * (visibleClasses.length - 1));
+    setActiveSlide(Math.max(0, Math.min(visibleClasses.length - 1, idx)));
+  };
+
+  const scrollToSlide = (idx: number) => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const child = el.children[idx] as HTMLElement | undefined;
+    if (child) {
+      el.scrollTo({
+        left: child.offsetLeft - 16,
+        behavior: "smooth",
+      });
+    }
+    setActiveSlide(idx);
+  };
 
   return (
     <section
@@ -491,7 +523,7 @@ export function Two26ClassesGrid() {
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setActiveFilter(tab.id)}
+                  onClick={() => handleFilterChange(tab.id)}
                   className={`relative min-h-[44px] shrink-0 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FE7D21] sm:min-h-0 sm:px-5 sm:text-xs ${
                     isActive
                       ? "text-[#111111]"
@@ -524,6 +556,8 @@ export function Two26ClassesGrid() {
 
         {/* Mobile horizontal swipe carousel / Desktop 3-Column Portrait Graphic Poster Grid */}
         <div
+          ref={carouselRef}
+          onScroll={handleCarouselScroll}
           aria-live="polite"
           className="no-scrollbar -mx-4 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3"
         >
@@ -541,10 +575,164 @@ export function Two26ClassesGrid() {
           ))}
         </div>
 
+        {/* Mobile Carousel Pagination Dots + Live Counter */}
+        {visibleClasses.length > 1 ? (
+          <div className="mt-2 flex items-center justify-center gap-3 sm:hidden">
+            <div className="flex items-center gap-1.5" role="tablist" aria-label="Klassen-Karte wählen">
+              {visibleClasses.map((cls, idx) => {
+                const isCurrent = idx === activeSlide;
+                return (
+                  <button
+                    key={cls.id}
+                    type="button"
+                    aria-label={`Zu Klasse ${cls.code} (${idx + 1} von ${visibleClasses.length})`}
+                    aria-selected={isCurrent}
+                    role="tab"
+                    onClick={() => scrollToSlide(idx)}
+                    className={`h-2 rounded-full transition-colors ${
+                      isCurrent
+                        ? "w-5 bg-[#FE7D21]"
+                        : "w-2 bg-[#111111]/20"
+                    }`}
+                  />
+                );
+              })}
+            </div>
+            <span className="rounded-full bg-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-[#111111] shadow-xs">
+              {activeSlide + 1} / {visibleClasses.length}
+            </span>
+          </div>
+        ) : null}
+
+        {/* Interactive B vs. B197 Direct Comparison */}
+        <div className="mt-12 rounded-[24px] bg-[#FFFFFF] p-5 shadow-[0_12px_36px_rgba(17,17,17,0.05)] ring-1 ring-[#111111]/8 sm:mt-16 sm:p-7">
+          <button
+            type="button"
+            onClick={() => setShowCompare((prev) => !prev)}
+            aria-expanded={showCompare}
+            className="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
+          >
+            <div className="min-w-0">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#FE7D21]">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                Häufigste Entscheidung
+              </span>
+              <h3 className="mt-1 font-display text-2xl uppercase leading-[1.06] tracking-tight text-[#111111] sm:text-3xl">
+                Klasse B vs. B197 — Was passt zu dir?
+              </h3>
+            </div>
+            <span
+              aria-hidden="true"
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ECF0F1] text-[#111111] transition-transform duration-200 ${
+                showCompare ? "rotate-180 bg-[#FE7D21] text-[#FFFFFF]" : ""
+              }`}
+            >
+              <ChevronDown className="h-5 w-5" />
+            </span>
+          </button>
+
+          <AnimatePresence initial={false}>
+            {showCompare ? (
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, height: 0 }}
+                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                className="overflow-hidden"
+              >
+                <div className="mt-6 grid grid-cols-1 gap-4 border-t border-[#111111]/10 pt-6 md:grid-cols-2">
+                  {/* Klasse B */}
+                  <div className="flex flex-col justify-between rounded-[20px] bg-[#ECF0F1] p-5">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-display text-3xl uppercase text-[#111111]">
+                          KLASSE B
+                        </span>
+                        <span className="rounded-full bg-[#FFFFFF] px-3 py-1 text-[11px] font-bold text-[#111111] tabular-nums">
+                          75 € / 45 Min.
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs font-semibold text-[#757575]">
+                        Klassische Schaltausbildung
+                      </p>
+                      <ul className="mt-4 space-y-2 text-sm text-[#111111]/85">
+                        <li className="flex items-start gap-2">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" aria-hidden="true" />
+                          <span>Komplette Ausbildung &amp; Prüfung auf Schaltwagen</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" aria-hidden="true" />
+                          <span>Keine Einschränkung — Schalter &amp; Automatik weltweit</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#111111]" aria-hidden="true" />
+                          <span>Ideal, wenn du von Anfang an klassisch schalten willst</span>
+                        </li>
+                      </ul>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => openOverlay("klasse-b")}
+                      className="mt-5 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#111111] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFFFFF] transition-colors hover:bg-[#FE7D21] hover:text-[#111111]"
+                    >
+                      <span>Klasse B anfragen</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+
+                  {/* Klasse B197 */}
+                  <div className="flex flex-col justify-between rounded-[20px] border-2 border-[#FE7D21] bg-[#111111] p-5 text-[#ECF0F1]">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="font-display text-3xl uppercase text-[#FE7D21]">
+                            KLASSE B197
+                          </span>
+                          <span className="rounded-full bg-[#FE7D21] px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#111111]">
+                            Beliebt
+                          </span>
+                        </div>
+                        <span className="rounded-full bg-[#FFFFFF]/10 px-3 py-1 text-[11px] font-bold text-[#ECF0F1] tabular-nums">
+                          75 € / 45 Min.
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs font-semibold text-[#ECF0F1]/70">
+                        Automatik lernen, Schalter &amp; Automatik fahren
+                      </p>
+                      <ul className="mt-4 space-y-2 text-sm text-[#ECF0F1]/90">
+                        <li className="flex items-start gap-2">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FE7D21]" aria-hidden="true" />
+                          <span>Entspannte Prüfung im Automatikfahrzeug (kein Abwürgen!)</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FE7D21]" aria-hidden="true" />
+                          <span>Mind. 10 Schaltstunden + 15 Min. Testfahrt mit Stefan Rohde</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FE7D21]" aria-hidden="true" />
+                          <span>Volle Berechtigung für Schalt- &amp; Automatikwagen</span>
+                        </li>
+                      </ul>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => openOverlay("klasse-b197")}
+                      className="mt-5 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#FE7D21] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#111111] transition-colors hover:bg-[#E56910]"
+                    >
+                      <span>Klasse B197 anfragen</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
+        </div>
+
         {/* Two26 Projects-End Statement */}
-        <div className="mt-20 flex flex-col items-center text-center sm:mt-28">
+        <div className="mt-16 flex flex-col items-center text-center sm:mt-28">
           <div className="relative mx-auto max-w-5xl py-6">
-            <p className="font-display text-[clamp(2.5rem,8vw,6.25rem)] uppercase leading-[0.9] tracking-tight text-[#FE7D21]">
+            <p className="font-display text-[clamp(2.5rem,8vw,6.25rem)] uppercase leading-[1.06] tracking-tight text-[#FE7D21]">
               <span className="block">WIR KÖNNTEN NOCH</span>
               <span className="block">WEITERMACHEN, ABER</span>
               <span className="block">RECHNEN WIR LIEBER.</span>

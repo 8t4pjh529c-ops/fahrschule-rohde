@@ -179,7 +179,7 @@ export function MiniTheoryQuizSection() {
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#FE7D21]">
               30-SEKUNDEN-CHECK
             </p>
-            <h2 className="mt-3 font-display text-[clamp(2.75rem,8.5vw,6rem)] uppercase leading-[0.88] tracking-tight text-[#111111]">
+            <h2 className="mt-3 font-display text-[clamp(2.75rem,8.5vw,6rem)] uppercase leading-[1.06] tracking-tight text-[#111111]">
               <span className="block">BEREIT FÜR</span>
               <span className="block text-[#FE7D21]">DIE THEORIE?</span>
             </h2>
