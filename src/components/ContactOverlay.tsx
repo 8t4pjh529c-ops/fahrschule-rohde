@@ -303,7 +303,7 @@ export function ContactOverlay() {
 
               {/* Right Column: Clean #FFFFFF 3-Step Online-Voranmeldung Card */}
               <div className="lg:col-span-6">
-                <div className="rounded-[24px] bg-[#FFFFFF] p-6 text-[#111111] shadow-[0_24px_60px_rgba(17,17,17,0.18)] sm:p-8">
+                <div className="rounded-[24px] bg-[#FFFFFF] p-5 text-[#111111] shadow-[0_24px_60px_rgba(17,17,17,0.18)] sm:p-8">
                   {bookingRef ? (
                     <div className="space-y-6 py-2">
                       <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#FE7D21]/15 text-[#FE7D21]">
@@ -363,23 +363,23 @@ export function ContactOverlay() {
                     </div>
                   ) : (
                     <div>
-                      <div className="flex items-center justify-between gap-4 border-b border-black/10 pb-4">
-                        <div>
+                      <div className="border-b border-black/10 pb-4">
+                        <div className="flex items-center justify-between gap-2">
                           <p className="text-xs font-bold uppercase tracking-widest text-[#FE7D21]">
                             Online-Voranmeldung
                           </p>
-                          <h3 className="mt-0.5 text-lg font-extrabold tracking-tight text-[#111111]">
-                            In 3 Schritten unverbindlich starten
-                          </h3>
+                          <span className="shrink-0 whitespace-nowrap rounded-full bg-[#ECF0F1] px-3 py-1 text-xs font-bold tabular-nums text-[#111111]">
+                            Schritt {step} / 3
+                          </span>
                         </div>
-                        <span className="rounded-full bg-[#ECF0F1] px-3 py-1 text-xs font-bold tabular-nums text-[#111111]">
-                          Schritt {step} / 3
-                        </span>
+                        <h3 className="mt-1.5 text-lg font-extrabold tracking-tight text-[#111111]">
+                          In 3 Schritten unverbindlich starten
+                        </h3>
                       </div>
 
                       {/* Step Indicator Pills */}
                       <div
-                        className="mt-4 grid grid-cols-3 gap-2"
+                        className="mt-4 grid grid-cols-3 gap-1.5 sm:gap-2"
                         aria-label="Fortschritt"
                       >
                         {(
@@ -394,7 +394,7 @@ export function ContactOverlay() {
                           return (
                             <div
                               key={item.id}
-                              className={`flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+                              className={`flex items-center justify-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-[11px] font-semibold transition-colors sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs ${
                                 isCurrent
                                   ? "bg-[#111111] text-[#FFFFFF]"
                                   : isCompleted
@@ -403,7 +403,7 @@ export function ContactOverlay() {
                               }`}
                             >
                               {isCompleted ? (
-                                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                                <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                               ) : null}
                               <span>{item.label}</span>
                             </div>
