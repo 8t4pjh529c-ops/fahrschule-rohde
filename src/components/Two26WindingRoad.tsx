@@ -122,8 +122,7 @@ const MILESTONES: Milestone[] = [
 
 export function Two26WindingRoad() {
   const roadRef = useRef<HTMLDivElement>(null);
-  const desktopMaskId = useId();
-  const mobileMaskId = useId();
+  const maskId = useId();
 
   const { scrollYProgress } = useScroll({
     target: roadRef,
@@ -163,98 +162,8 @@ export function Two26WindingRoad() {
         </div>
 
         {/* Winding Road Container */}
-        <div ref={roadRef} className="relative mx-auto max-w-5xl py-6 md:py-14">
-          {/* MOBILE (< md): Dedicated crisp vertical German road along left rail */}
-          <div
-            aria-hidden="true"
-            style={{
-              maskImage:
-                "linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%)",
-              WebkitMaskImage:
-                "linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%)",
-            }}
-            className="pointer-events-none absolute inset-y-0 left-0 w-12 md:hidden"
-          >
-            <svg
-              viewBox="0 0 48 1000"
-              fill="none"
-              preserveAspectRatio="none"
-              className="h-full w-full"
-            >
-              <defs>
-                <mask
-                  id={mobileMaskId}
-                  maskUnits="userSpaceOnUse"
-                  x="0"
-                  y="0"
-                  width="48"
-                  height="1000"
-                >
-                  <motion.path
-                    d="M 24 0 L 24 1000"
-                    pathLength={1000}
-                    stroke="#FFFFFF"
-                    strokeWidth="48"
-                    strokeLinecap="butt"
-                    strokeDasharray="1000 10000"
-                    style={{ strokeDashoffset: roadDashOffset, opacity: roadOpacity }}
-                  />
-                </mask>
-              </defs>
-
-              {/* Subtle unfilled mobile road preview */}
-              <path
-                d="M 24 0 L 24 1000"
-                stroke="rgba(117, 117, 117, 0.16)"
-                strokeWidth="22"
-                strokeLinecap="butt"
-                vectorEffect="non-scaling-stroke"
-              />
-              <path
-                d="M 24 0 L 24 1000"
-                stroke="rgba(255, 255, 255, 0.6)"
-                strokeWidth="2"
-                strokeLinecap="butt"
-                strokeDasharray="12 10"
-                vectorEffect="non-scaling-stroke"
-              />
-
-              {/* Scroll-revealed crisp vertical asphalt road */}
-              <g mask={`url(#${mobileMaskId})`}>
-                <path
-                  d="M 24 0 L 24 1000"
-                  stroke="#111111"
-                  strokeWidth="24"
-                  strokeLinecap="butt"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <path
-                  d="M 24 0 L 24 1000"
-                  stroke="#FFFFFF"
-                  strokeWidth="19"
-                  strokeLinecap="butt"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <path
-                  d="M 24 0 L 24 1000"
-                  stroke="#111111"
-                  strokeWidth="16"
-                  strokeLinecap="butt"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <path
-                  d="M 24 0 L 24 1000"
-                  stroke="#FFFFFF"
-                  strokeWidth="2.2"
-                  strokeLinecap="butt"
-                  strokeDasharray="12 10"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </g>
-            </svg>
-          </div>
-
-          {/* DESKTOP (>= md): Continuous S-curve German road with soft top & bottom fade */}
+        <div ref={roadRef} className="relative mx-auto max-w-5xl py-10 sm:py-14">
+          {/* Soft top & bottom editorial fade wrapper */}
           <div
             aria-hidden="true"
             style={{
@@ -263,8 +172,9 @@ export function Two26WindingRoad() {
               WebkitMaskImage:
                 "linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%)",
             }}
-            className="pointer-events-none absolute inset-0 hidden md:block"
+            className="pointer-events-none absolute inset-0"
           >
+            {/* Continuous S-curve German road with uniform non-scaling stroke width */}
             <svg
               viewBox="0 0 1000 1400"
               fill="none"
@@ -272,19 +182,12 @@ export function Two26WindingRoad() {
               className="h-full w-full"
             >
               <defs>
-                <mask
-                  id={desktopMaskId}
-                  maskUnits="userSpaceOnUse"
-                  x="0"
-                  y="0"
-                  width="1000"
-                  height="1400"
-                >
+                <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1400">
                   <motion.path
                     d={ROAD_PATH}
                     pathLength={1000}
                     stroke="#FFFFFF"
-                    strokeWidth="110"
+                    strokeWidth="64"
                     strokeLinecap="butt"
                     strokeDasharray="1000 10000"
                     style={{ strokeDashoffset: roadDashOffset, opacity: roadOpacity }}
@@ -310,7 +213,8 @@ export function Two26WindingRoad() {
               />
 
               {/* Scroll-revealed classic German Landstraße */}
-              <g mask={`url(#${desktopMaskId})`}>
+              <g mask={`url(#${maskId})`}>
+                {/* Outer asphalt shoulder */}
                 <path
                   d={ROAD_PATH}
                   stroke="#111111"
@@ -318,6 +222,7 @@ export function Two26WindingRoad() {
                   strokeLinecap="butt"
                   vectorEffect="non-scaling-stroke"
                 />
+                {/* Continuous white side boundary lines */}
                 <path
                   d={ROAD_PATH}
                   stroke="#FFFFFF"
@@ -325,6 +230,7 @@ export function Two26WindingRoad() {
                   strokeLinecap="butt"
                   vectorEffect="non-scaling-stroke"
                 />
+                {/* Inner dark asphalt lanes */}
                 <path
                   d={ROAD_PATH}
                   stroke="#111111"
@@ -332,6 +238,7 @@ export function Two26WindingRoad() {
                   strokeLinecap="butt"
                   vectorEffect="non-scaling-stroke"
                 />
+                {/* Crisp white dashed center line */}
                 <path
                   d={ROAD_PATH}
                   stroke="#FFFFFF"
@@ -344,88 +251,63 @@ export function Two26WindingRoad() {
             </svg>
           </div>
 
-          {/* 6 Milestones */}
-          <ol className="relative z-10 flex flex-col gap-10 md:gap-24 lg:gap-28">
+          {/* 6 Alternating Milestones */}
+          <ol className="relative z-10 flex flex-col gap-16 sm:gap-24 lg:gap-28">
             {MILESTONES.map((item) => {
               const isRight = item.align === "right";
               return (
                 <motion.li
                   key={item.id}
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={{ opacity: 0, y: 28 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className="min-w-0"
+                  viewport={{ once: true, amount: 0.35 }}
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                  className={`flex min-w-0 flex-col items-center ${
+                    isRight ? "md:items-end md:text-right" : "md:items-start md:text-left"
+                  }`}
                 >
-                  {/* MOBILE Layout: Icon pinned directly onto the left vertical road + crisp right card */}
-                  <div className="flex items-start gap-4 md:hidden">
+                  {/* Step indicator */}
+                  <span className="mb-2 inline-flex items-center rounded-full bg-[#111111] px-3 py-0.5 text-[11px] font-bold uppercase tracking-widest text-[#FFFFFF]">
+                    Schritt {item.step}
+                  </span>
+
+                  {/* Giant split title with inline animated SVG icon square */}
+                  <div
+                    className={`flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 ${
+                      isRight ? "md:justify-end" : "md:justify-start"
+                    }`}
+                  >
+                    <span
+                      style={{ paintOrder: "stroke fill", WebkitTextStroke: "6px #ECF0F1" }}
+                      className="font-display text-[clamp(2.2rem,5.8vw,4.5rem)] uppercase leading-[0.94] tracking-[-0.02em] text-[#FE7D21]"
+                    >
+                      {item.leftTitle}
+                    </span>
+
                     <motion.span
-                      whileInView={{ scale: [0.85, 1.05, 1] }}
+                      whileHover={{ rotate: 10, scale: 1.08 }}
+                      whileInView={{ rotate: [0, -8, 4, 0] }}
                       viewport={{ once: true, amount: 0.6 }}
-                      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                      className="mt-1 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#111111] text-[#FE7D21] shadow-md ring-4 ring-[#ECF0F1]"
+                      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                      className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#111111] text-[#FE7D21] shadow-md ring-4 ring-[#ECF0F1] sm:h-16 sm:w-16"
                     >
                       {item.icon}
                     </motion.span>
-                    <div className="min-w-0 flex-1 rounded-[20px] border-[1.5px] border-[#FE7D21]/45 bg-[#FFFFFF] p-4 shadow-xs">
-                      <span className="inline-flex items-center rounded-full bg-[#111111] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-[#FFFFFF]">
-                        Schritt {item.step}
-                      </span>
-                      <h3 className="mt-2 font-display text-2xl uppercase leading-[1.02] tracking-[-0.01em] text-[#FE7D21]">
-                        {item.leftTitle} {item.rightTitle}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#111111]/80">
-                        {item.caption}
-                      </p>
-                    </div>
+
+                    <span
+                      style={{ paintOrder: "stroke fill", WebkitTextStroke: "6px #ECF0F1" }}
+                      className="font-display text-[clamp(2.2rem,5.8vw,4.5rem)] uppercase leading-[0.94] tracking-[-0.02em] text-[#FE7D21]"
+                    >
+                      {item.rightTitle}
+                    </span>
                   </div>
 
-                  {/* DESKTOP Layout: Alternating Two26 split title + tilted pill */}
+                  {/* Tilted 1.5px solid #FE7D21 pill caption box */}
                   <div
-                    className={`hidden min-w-0 flex-col md:flex ${
-                      isRight ? "items-end text-right" : "items-start text-left"
-                    }`}
+                    style={{ transform: `rotate(${item.pillRotate}deg)` }}
+                    className="mt-4 max-w-md rounded-full border-[1.5px] border-[#FE7D21] bg-[#ECF0F1] px-5 py-2.5 text-center text-sm font-medium leading-snug text-[#FE7D21] shadow-xs"
                   >
-                    <span className="mb-2 inline-flex items-center rounded-full bg-[#111111] px-3 py-0.5 text-[11px] font-bold uppercase tracking-widest text-[#FFFFFF]">
-                      Schritt {item.step}
-                    </span>
-
-                    <div
-                      className={`flex flex-wrap items-center gap-4 ${
-                        isRight ? "justify-end" : "justify-start"
-                      }`}
-                    >
-                      <span
-                        style={{ paintOrder: "stroke fill", WebkitTextStroke: "6px #ECF0F1" }}
-                        className="font-display text-[clamp(2.6rem,5.8vw,4.5rem)] uppercase leading-[0.94] tracking-[-0.02em] text-[#FE7D21]"
-                      >
-                        {item.leftTitle}
-                      </span>
-
-                      <motion.span
-                        whileHover={{ rotate: 10, scale: 1.08 }}
-                        whileInView={{ rotate: [0, -8, 4, 0] }}
-                        viewport={{ once: true, amount: 0.6 }}
-                        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                        className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#111111] text-[#FE7D21] shadow-md ring-4 ring-[#ECF0F1]"
-                      >
-                        {item.icon}
-                      </motion.span>
-
-                      <span
-                        style={{ paintOrder: "stroke fill", WebkitTextStroke: "6px #ECF0F1" }}
-                        className="font-display text-[clamp(2.6rem,5.8vw,4.5rem)] uppercase leading-[0.94] tracking-[-0.02em] text-[#FE7D21]"
-                      >
-                        {item.rightTitle}
-                      </span>
-                    </div>
-
-                    <div
-                      style={{ transform: `rotate(${item.pillRotate}deg)` }}
-                      className="mt-4 max-w-md rounded-full border-[1.5px] border-[#FE7D21] bg-[#ECF0F1] px-5 py-2.5 text-center text-sm font-medium leading-snug text-[#FE7D21] shadow-xs"
-                    >
-                      {item.caption}
-                    </div>
+                    {item.caption}
                   </div>
                 </motion.li>
               );
