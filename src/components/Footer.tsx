@@ -151,13 +151,13 @@ export function Footer() {
                         <span aria-hidden="true">↗</span>
                       </a>
                     </div>
-                    <dl className="mt-4 grid grid-cols-1 gap-3 border-t border-[#111111]/12 pt-4 sm:grid-cols-3">
+                    <dl className="mt-4 grid grid-cols-1 gap-3 border-t border-[#111111]/15 pt-4 sm:grid-cols-3">
                       {branch.openingHours.map((slot) => (
-                        <div key={slot.label}>
-                          <dt className="font-semibold text-[#111111]/70">
+                        <div key={slot.label} className="flex flex-col justify-between gap-1">
+                          <dt className="text-[11px] font-semibold leading-snug text-[#111111]/70">
                             {slot.label}
                           </dt>
-                          <dd className="mt-0.5 text-sm font-bold tabular-nums text-[#111111]">
+                          <dd className="text-sm font-extrabold tabular-nums text-[#111111]">
                             {slot.hours}
                           </dd>
                         </div>
@@ -171,35 +171,36 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom Edge-to-Edge Giant #ECF0F1 ROHDE SVG Wordmark */}
-      <div className="relative z-10 mt-14 w-full px-2 pb-20 sm:px-4 md:pb-2 lg:mt-20">
-        <div className="mx-auto max-w-[1440px] px-2 sm:px-4">
-          <p className="mb-1 text-xs font-semibold text-[#111111]/80 sm:text-sm">
-            © 2026 Fahrschule Stefan Rohde · Leipzig-Engelsdorf
-          </p>
-        </div>
+      {/* Bottom Edge-to-Edge Unstretched Editorial Wordmark */}
+      <div className="relative z-10 mt-14 w-full px-4 pb-20 sm:px-6 md:pb-4 lg:mt-20 lg:px-8">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#111111]/15 pt-4 text-xs font-semibold text-[#111111]/80 sm:text-sm">
+            <p>© 2026 Fahrschule Stefan Rohde · Leipzig-Engelsdorf</p>
+            <p className="tabular-nums text-[#111111]/75">
+              Engelsdorfer Str. 263 · 04319 Leipzig
+            </p>
+          </div>
 
-        <svg
-          viewBox="0 0 1200 240"
-          preserveAspectRatio="xMidYMax meet"
-          className="block w-full select-none text-[#ECF0F1]"
-          role="img"
-          aria-label="ROHDE"
-        >
-          <text
-            x="600"
-            y="222"
-            textAnchor="middle"
-            textLength="1180"
-            lengthAdjust="spacingAndGlyphs"
-            fill="currentColor"
-            fontFamily="var(--font-display), Impact, sans-serif"
-            fontSize="260"
-            letterSpacing="-4"
+          <svg
+            viewBox="0 0 1160 158"
+            preserveAspectRatio="xMidYMax meet"
+            className="block w-full select-none text-[#ECF0F1]"
+            role="img"
+            aria-label="FAHRSCHULE ROHDE"
           >
-            ROHDE
-          </text>
-        </svg>
+            <text
+              x="580"
+              y="146"
+              textAnchor="middle"
+              fill="currentColor"
+              fontFamily="var(--font-display), Impact, sans-serif"
+              fontSize="168"
+              letterSpacing="1"
+            >
+              FAHRSCHULE ROHDE
+            </text>
+          </svg>
+        </div>
       </div>
     </footer>
   );
