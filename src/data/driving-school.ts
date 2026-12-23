@@ -165,7 +165,7 @@ export const BRANCHES: Branch[] = [
     ],
     transitHint: "Zentral in Leipzig-Engelsdorf (Engelsdorfer Str. 263)",
     mapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Fahrschule+Stefan+Rohde+Engelsdorfer+Str.+263+04319+Leipzig",
+      "https://www.google.com/maps/dir/?api=1&destination=Engelsdorfer+Str.+263%2C+04319+Leipzig",
     coordinates: { lat: 51.3413, lng: 12.4638 },
   },
 ];
@@ -624,7 +624,7 @@ export const INSTRUCTORS: Instructor[] = [
     ],
     experienceYears: 0,
     quote:
-      "Bei mir gibt es keinen ständigen Fahrlehrer-Wechsel: Ich begleite dich persönlich von der ersten Theoriestunde bis zur bestandenen Prüfung in Leipzig-Engelsdorf.",
+      "Bei mir gibt es keinen ständigen Fahrlehrer-Wechsel: Ich begleite dich persönlich von der ersten Theoriestunde bis zur bestandenen Prüfung.",
     initials: "SR",
   },
 ];

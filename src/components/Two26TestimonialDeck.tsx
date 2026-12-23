@@ -41,9 +41,6 @@ export function Two26TestimonialDeck() {
             <span className="block">SCHEINT SO,</span>
             <span className="block">ALS MÖGEN SIE UNS</span>
           </h2>
-          <p className="mt-4 rounded-full border border-[#111111]/12 bg-[#FFFFFF] px-3.5 py-1 text-xs font-medium text-[#757575]">
-            Beispiel-Stimmen (illustrativ)
-          </p>
         </div>
 
         {/* Giant Rounded #FE7D21 Container */}
