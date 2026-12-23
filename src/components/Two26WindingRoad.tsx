@@ -144,7 +144,7 @@ export function Two26WindingRoad() {
     <section
       id="ablauf"
       aria-labelledby="winding-road-heading"
-      className="relative overflow-x-clip bg-[#ECF0F1] py-20 sm:py-28 lg:py-36"
+      className="relative overflow-x-clip bg-[#ECF0F1] py-14 sm:py-28 lg:py-36"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Asymmetric Header */}

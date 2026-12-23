@@ -459,7 +459,7 @@ export function Two26ClassesGrid() {
     <section
       id="klassen"
       aria-label="Unsere Führerscheinklassen"
-      className="bg-[#ECF0F1] py-20 text-[#111111] sm:py-24 lg:py-32"
+      className="bg-[#ECF0F1] py-14 text-[#111111] sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Asymmetric Two26 Header */}
@@ -476,12 +476,12 @@ export function Two26ClassesGrid() {
           </h2>
         </div>
 
-        {/* Category Filter Pill Bar */}
-        <div className="mt-10 flex justify-center sm:mt-12">
+        {/* Category Filter Pill Bar (single-row horizontal swipe on mobile) */}
+        <div className="mt-8 flex justify-center sm:mt-12">
           <div
             role="tablist"
             aria-label="Führerscheinklassen filtern"
-            className="inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-full bg-[#E2E7E9] p-1.5"
+            className="no-scrollbar inline-flex max-w-full flex-nowrap items-center gap-1.5 overflow-x-auto rounded-full bg-[#E2E7E9] p-1.5 sm:flex-wrap sm:justify-center"
           >
             {FILTER_TABS.map((tab) => {
               const isActive = activeFilter === tab.id;
@@ -492,7 +492,7 @@ export function Two26ClassesGrid() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveFilter(tab.id)}
-                  className={`relative rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FE7D21] sm:px-5 sm:text-xs ${
+                  className={`relative min-h-[44px] shrink-0 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FE7D21] sm:min-h-0 sm:px-5 sm:text-xs ${
                     isActive
                       ? "text-[#111111]"
                       : "text-[#111111]/70 hover:text-[#111111]"
@@ -517,18 +517,27 @@ export function Two26ClassesGrid() {
           </div>
         </div>
 
-        {/* 3-Column Portrait Graphic Poster Grid */}
+        {/* Mobile swipe cue */}
+        <p className="mt-5 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-[#757575] sm:hidden">
+          ← Zum Entdecken wischen →
+        </p>
+
+        {/* Mobile horizontal swipe carousel / Desktop 3-Column Portrait Graphic Poster Grid */}
         <div
           aria-live="polite"
-          className="mt-10 grid grid-cols-1 gap-6 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3"
+          className="no-scrollbar -mx-4 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3"
         >
           {visibleClasses.map((cls, idx) => (
-            <ClassPosterCard
+            <div
               key={cls.id}
-              cls={cls}
-              index={idx}
-              onRegister={openOverlay}
-            />
+              className="w-[82vw] max-w-[320px] shrink-0 snap-center sm:w-auto sm:max-w-none"
+            >
+              <ClassPosterCard
+                cls={cls}
+                index={idx}
+                onRegister={openOverlay}
+              />
+            </div>
           ))}
         </div>
 

@@ -170,7 +170,7 @@ export function MiniTheoryQuizSection() {
     <section
       id="theorie-check"
       aria-label="30-Sekunden Mini-Theorie-Check"
-      className="section-lazy bg-[#ECF0F1] py-20 text-[#111111] sm:py-24 lg:py-28"
+      className="section-lazy bg-[#ECF0F1] py-14 text-[#111111] sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Two26 Editorial Header */}

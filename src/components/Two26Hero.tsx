@@ -8,23 +8,23 @@ import { useContactOverlay } from "@/components/OverlayProvider";
 const HERO_PILLS = [
   {
     text: "Leipzig-Engelsdorf",
-    rotate: -8,
+    rotate: -6,
     className:
-      "-top-3 left-2 sm:top-1 sm:left-[8%] lg:left-[12%]",
+      "-top-4 left-1 sm:top-1 sm:left-[8%] lg:left-[12%]",
     delay: 0.18,
   },
   {
     text: "B197 · B · A · BE",
     rotate: 5,
     className:
-      "top-[44%] -right-1 sm:top-[42%] sm:right-[6%] lg:right-[11%]",
+      "-top-3 right-1 sm:top-[42%] sm:right-[6%] lg:right-[11%]",
     delay: 0.32,
   },
   {
     text: "1:1 mit Stefan Rohde",
     rotate: -3,
     className:
-      "-bottom-4 left-1/2 -translate-x-1/2 sm:left-[24%] sm:translate-x-0",
+      "-bottom-5 left-1/2 -translate-x-1/2 sm:-bottom-4 sm:left-[24%] sm:translate-x-0",
     delay: 0.46,
   },
 ] as const;
@@ -99,13 +99,13 @@ export function Two26Hero() {
       </motion.svg>
 
       {/* Center Stage */}
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 pt-6 pb-10 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 pt-3 pb-8 sm:px-6 sm:pt-6 sm:pb-10 lg:px-8">
         {/* Eyebrow */}
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-6 text-center text-xs font-bold uppercase tracking-[0.22em] text-[#757575]"
+          className="mb-7 text-center text-[11px] font-bold uppercase tracking-[0.2em] text-[#757575] sm:mb-6 sm:text-xs sm:tracking-[0.22em]"
         >
           Fahrschule Stefan Rohde · Leipzig-Engelsdorf
         </motion.p>
@@ -133,7 +133,7 @@ export function Two26Hero() {
                 damping: 20,
                 delay: pill.delay,
               }}
-              className={`pointer-events-none absolute z-20 inline-flex items-center whitespace-nowrap rounded-full bg-[#111111] px-4 py-1.5 text-xs font-semibold text-[#FFFFFF] shadow-md sm:text-sm ${pill.className}`}
+              className={`pointer-events-none absolute z-20 inline-flex items-center whitespace-nowrap rounded-full bg-[#111111] px-3 py-1 text-[11px] font-semibold text-[#FFFFFF] shadow-md sm:px-4 sm:py-1.5 sm:text-sm ${pill.className}`}
             >
               {pill.text}
             </motion.span>
@@ -145,7 +145,7 @@ export function Two26Hero() {
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-14 flex w-full max-w-3xl flex-wrap items-center justify-center gap-3 sm:mt-16 sm:gap-5"
+          className="mt-10 flex w-full max-w-3xl flex-wrap items-center justify-center gap-2.5 sm:mt-16 sm:gap-5"
         >
           {/* Board 1: B197 orange/black board */}
           <motion.div
