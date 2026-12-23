@@ -259,6 +259,27 @@ export function Two26WindingRoad() {
                     style={{ strokeDashoffset: roadDashOffset, opacity: roadOpacity }}
                   />
                 </mask>
+                {/* 3D Alpine White BMW 3er Touring shading gradients */}
+                <linearGradient id={`${maskId}-body`} x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#D8DFE3" />
+                  <stop offset="22%" stopColor="#FFFFFF" />
+                  <stop offset="50%" stopColor="#F8FAFC" />
+                  <stop offset="78%" stopColor="#FFFFFF" />
+                  <stop offset="100%" stopColor="#CBD5E1" />
+                </linearGradient>
+                <linearGradient id={`${maskId}-glass`} x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#0F172A" />
+                  <stop offset="48%" stopColor="#334155" />
+                  <stop offset="55%" stopColor="#1E293B" />
+                  <stop offset="100%" stopColor="#0B0F19" />
+                </linearGradient>
+                <linearGradient id={`${maskId}-beam`} x1="0%" y1="50%" x2="100%" y2="50%">
+                  <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.55" />
+                  <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+                </linearGradient>
+                <filter id={`${maskId}-car-shadow`} x="-40%" y="-40%" width="180%" height="180%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="2.6" floodColor="#000000" floodOpacity="0.45" />
+                </filter>
               </defs>
 
               {/* Subtle unfilled road preview track (also used to sample exact tangent points) */}
@@ -310,23 +331,104 @@ export function Two26WindingRoad() {
                 />
               </g>
 
-              {/* Tangential #FE7D21 Navigation Arrow riding the exact leading edge of the road */}
+              {/* Top-down 3D Alpine White BMW 3er Touring (G21) riding the leading edge of the road */}
               <g
                 ref={naviPinRef}
                 style={{ opacity: 0, transition: "opacity 160ms ease-out" }}
               >
-                <circle
-                  cx="0"
-                  cy="0"
-                  r="16"
-                  fill="#FE7D21"
-                  stroke="#FFFFFF"
-                  strokeWidth="3"
+                {/* Soft headlight cones ahead (+x direction) */}
+                <path
+                  d="M 24 -7.5 L 54 -15 L 54 -3 L 24 -4 Z"
+                  fill={`url(#${maskId}-beam)`}
                 />
                 <path
-                  d="M -4 -6 L 7 0 L -4 6 L -1.5 0 Z"
-                  fill="#111111"
+                  d="M 24 7.5 L 54 15 L 54 3 L 24 4 Z"
+                  fill={`url(#${maskId}-beam)`}
                 />
+
+                {/* Grounded 3D car body group */}
+                <g filter={`url(#${maskId}-car-shadow)`}>
+                  {/* Side mirrors */}
+                  <ellipse cx="7" cy="-12.2" rx="2.3" ry="1.3" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="0.6" />
+                  <ellipse cx="7" cy="12.2" rx="2.3" ry="1.3" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="0.6" />
+
+                  {/* Elongated Touring wagon chassis */}
+                  <path
+                    d="M -25 -9.2 C -26.5 -7.5, -26.5 7.5, -25 9.2 C -23.5 11.2, -16 11.4, -10 11.4 L 12 11.4 C 18.5 11.4, 24.5 10.2, 26.5 7.6 C 27.6 5.2, 27.6 -5.2, 26.5 -7.6 C 24.5 -10.2, 18.5 -11.4, 12 -11.4 L -10 -11.4 C -16 -11.4, -23.5 -11.2, -25 -9.2 Z"
+                    fill={`url(#${maskId}-body)`}
+                    stroke="#94A3B8"
+                    strokeWidth="0.8"
+                  />
+
+                  {/* Subtle 3D hood character lines */}
+                  <path
+                    d="M 11 -6.2 L 24 -4.5 M 11 6.2 L 24 4.5"
+                    stroke="#CBD5E1"
+                    strokeWidth="0.8"
+                    strokeLinecap="round"
+                  />
+
+                  {/* Iconic BMW twin-kidney grille at nose */}
+                  <rect x="25.6" y="-4.2" width="1.6" height="3.6" rx="0.7" fill="#111111" />
+                  <rect x="25.6" y="0.6" width="1.6" height="3.6" rx="0.7" fill="#111111" />
+
+                  {/* Front LED headlights */}
+                  <path d="M 24.5 -8.4 Q 26.4 -7.5 26.2 -5.4" stroke="#E0F2FE" strokeWidth="1.6" strokeLinecap="round" />
+                  <path d="M 24.5 8.4 Q 26.4 7.5 26.2 5.4" stroke="#E0F2FE" strokeWidth="1.6" strokeLinecap="round" />
+
+                  {/* Rear BMW L-shaped red taillights */}
+                  <path d="M -25.4 -8.2 L -25.4 -4.8" stroke="#EF4444" strokeWidth="1.8" strokeLinecap="round" />
+                  <path d="M -25.4 8.2 L -25.4 4.8" stroke="#EF4444" strokeWidth="1.8" strokeLinecap="round" />
+
+                  {/* Windshield (front glass) */}
+                  <path
+                    d="M 10.5 -8.5 C 12.2 -5, 12.2 5, 10.5 8.5 L 3.8 7.5 C 4.8 4, 4.8 -4, 3.8 -7.5 Z"
+                    fill={`url(#${maskId}-glass)`}
+                  />
+                  {/* Glossy specular glint on windshield */}
+                  <path d="M 9.6 -5.5 L 5.2 -2.5" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1.1" strokeLinecap="round" />
+
+                  {/* Extended Touring rear window */}
+                  <path
+                    d="M -18.5 -7.2 L -23 -6.6 C -23.6 -3, -23.6 3, -23 6.6 L -18.5 7.2 C -19 3, -19 -3, -18.5 -7.2 Z"
+                    fill={`url(#${maskId}-glass)`}
+                  />
+
+                  {/* Side window strips (long Touring greenhouse) */}
+                  <path d="M -17.5 -8.6 L 3 -8.6 L 2.2 -7.3 L -17 -7.3 Z" fill="#1E293B" />
+                  <path d="M -17.5 8.6 L 3 8.6 L 2.2 7.3 L -17 7.3 Z" fill="#1E293B" />
+
+                  {/* Elevated 3D Touring white roof panel */}
+                  <rect
+                    x="-18.2"
+                    y="-7.1"
+                    width="21.8"
+                    height="14.2"
+                    rx="3"
+                    fill="#FFFFFF"
+                    stroke="#E2E8F0"
+                    strokeWidth="0.7"
+                  />
+
+                  {/* Touring signature roof rails */}
+                  <path d="M -16.5 -6.1 L 1.8 -6.1" stroke="#334155" strokeWidth="0.9" strokeLinecap="round" />
+                  <path d="M -16.5 6.1 L 1.8 6.1" stroke="#334155" strokeWidth="0.9" strokeLinecap="round" />
+
+                  {/* Subtle orange Fahrschule roof bar */}
+                  <rect
+                    x="-3.2"
+                    y="-5.2"
+                    width="3.2"
+                    height="10.4"
+                    rx="1.2"
+                    fill="#FE7D21"
+                    stroke="#111111"
+                    strokeWidth="0.6"
+                  />
+
+                  {/* BMW shark-fin roof antenna at rear */}
+                  <path d="M -15.5 0 L -12.8 -0.8 L -12.8 0.8 Z" fill="#111111" />
+                </g>
               </g>
             </svg>
           </div>
