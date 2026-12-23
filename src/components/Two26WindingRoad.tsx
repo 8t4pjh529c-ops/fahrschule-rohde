@@ -1,12 +1,23 @@
 "use client";
 
-import { useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 
-// Symmetrical, tangent-continuous S-curve (viewBox 0 0 1000 1400)
-// Starts & ends cleanly centered at x=500 so top/bottom editorial fades feel natural.
-const ROAD_PATH =
-  "M 500 0 C 500 110, 820 140, 820 290 C 820 450, 180 460, 180 640 C 180 820, 820 820, 820 990 C 820 1160, 500 1210, 500 1400";
+// Build a symmetrical, tangent-continuous S-curve in exact 1:1 screen pixel coordinates
+// so the SVG needs no preserveAspectRatio="none" distortion — keeping the leading edge
+// of the scroll mask strictly perpendicular (90°) to the road edges on every screen size.
+function buildRoadPath(w: number, h: number): string {
+  const cx = w * 0.5;
+  const rx = w * 0.82;
+  const lx = w * 0.18;
+  return [
+    `M ${cx} 0`,
+    `C ${cx} ${h * 0.08}, ${rx} ${h * 0.1}, ${rx} ${h * 0.21}`,
+    `C ${rx} ${h * 0.32}, ${lx} ${h * 0.33}, ${lx} ${h * 0.46}`,
+    `C ${lx} ${h * 0.59}, ${rx} ${h * 0.59}, ${rx} ${h * 0.71}`,
+    `C ${rx} ${h * 0.83}, ${cx} ${h * 0.86}, ${cx} ${h}`,
+  ].join(" ");
+}
 
 interface Milestone {
   id: string;
@@ -123,6 +134,25 @@ const MILESTONES: Milestone[] = [
 export function Two26WindingRoad() {
   const roadRef = useRef<HTMLDivElement>(null);
   const maskId = useId();
+  const [dims, setDims] = useState({ w: 1000, h: 1400 });
+
+  useEffect(() => {
+    const el = roadRef.current;
+    if (!el) return;
+
+    const update = () => {
+      const w = Math.max(1, Math.round(el.clientWidth));
+      const h = Math.max(1, Math.round(el.clientHeight));
+      setDims((prev) => (prev.w === w && prev.h === h ? prev : { w, h }));
+    };
+
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const roadPath = useMemo(() => buildRoadPath(dims.w, dims.h), [dims.w, dims.h]);
 
   const { scrollYProgress } = useScroll({
     target: roadRef,
@@ -174,20 +204,21 @@ export function Two26WindingRoad() {
             }}
             className="pointer-events-none absolute inset-0"
           >
-            {/* Continuous S-curve German road with uniform non-scaling stroke width */}
+            {/* 1:1 pixel-matched SVG so leading mask cut is strictly 90° perpendicular to road edges */}
             <svg
-              viewBox="0 0 1000 1400"
+              width={dims.w}
+              height={dims.h}
+              viewBox={`0 0 ${dims.w} ${dims.h}`}
               fill="none"
-              preserveAspectRatio="none"
-              className="h-full w-full"
+              className="block h-full w-full"
             >
               <defs>
-                <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1400">
+                <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width={dims.w} height={dims.h}>
                   <motion.path
-                    d={ROAD_PATH}
+                    d={roadPath}
                     pathLength={1000}
                     stroke="#FFFFFF"
-                    strokeWidth="64"
+                    strokeWidth="44"
                     strokeLinecap="butt"
                     strokeDasharray="1000 10000"
                     style={{ strokeDashoffset: roadDashOffset, opacity: roadOpacity }}
@@ -197,55 +228,49 @@ export function Two26WindingRoad() {
 
               {/* Subtle unfilled road preview track */}
               <path
-                d={ROAD_PATH}
+                d={roadPath}
                 stroke="rgba(117, 117, 117, 0.14)"
                 strokeWidth="30"
                 strokeLinecap="butt"
-                vectorEffect="non-scaling-stroke"
               />
               <path
-                d={ROAD_PATH}
+                d={roadPath}
                 stroke="rgba(255, 255, 255, 0.55)"
                 strokeWidth="2.4"
                 strokeLinecap="butt"
                 strokeDasharray="16 14"
-                vectorEffect="non-scaling-stroke"
               />
 
               {/* Scroll-revealed classic German Landstraße */}
               <g mask={`url(#${maskId})`}>
                 {/* Outer asphalt shoulder */}
                 <path
-                  d={ROAD_PATH}
+                  d={roadPath}
                   stroke="#111111"
                   strokeWidth="32"
                   strokeLinecap="butt"
-                  vectorEffect="non-scaling-stroke"
                 />
                 {/* Continuous white side boundary lines */}
                 <path
-                  d={ROAD_PATH}
+                  d={roadPath}
                   stroke="#FFFFFF"
                   strokeWidth="26"
                   strokeLinecap="butt"
-                  vectorEffect="non-scaling-stroke"
                 />
                 {/* Inner dark asphalt lanes */}
                 <path
-                  d={ROAD_PATH}
+                  d={roadPath}
                   stroke="#111111"
                   strokeWidth="22.5"
                   strokeLinecap="butt"
-                  vectorEffect="non-scaling-stroke"
                 />
                 {/* Crisp white dashed center line */}
                 <path
-                  d={ROAD_PATH}
+                  d={roadPath}
                   stroke="#FFFFFF"
                   strokeWidth="2.6"
                   strokeLinecap="butt"
                   strokeDasharray="16 14"
-                  vectorEffect="non-scaling-stroke"
                 />
               </g>
             </svg>
