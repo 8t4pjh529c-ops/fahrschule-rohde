@@ -116,10 +116,10 @@ export function Two26Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display text-[clamp(3.2rem,11vw,9.5rem)] uppercase leading-[1.04] tracking-[-0.02em] text-[#FE7D21] select-none"
+            className="font-display text-[clamp(3.2rem,11vw,9.5rem)] uppercase leading-[1.14] tracking-[-0.02em] text-[#FE7D21] select-none"
           >
             <span className="block">SICHER FAHREN.</span>
-            <span className="block">VERDÄCHTIG ENTSPANNT.</span>
+            <span className="mt-[0.08em] block">VERDÄCHTIG ENTSPANNT.</span>
           </motion.h1>
 
           {HERO_PILLS.map((pill) => (
