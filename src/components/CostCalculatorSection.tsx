@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
+  ArrowDown,
   ArrowUpRight,
   Check,
   Info,
@@ -12,7 +13,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import {
-  LICENSE_CATEGORIES,
   LICENSE_CLASSES,
   PRICE_DISCLAIMER,
   type LicenseCategoryId,
@@ -54,12 +54,18 @@ const FIRST_AID_ADDON_PRICE = 65;
 type CategoryFilter = "alle" | LicenseCategoryId;
 
 const CATEGORY_TABS: { id: CategoryFilter; label: string }[] = [
+  { id: "pkw", label: "PKW" },
+  { id: "motorrad", label: "Motorrad" },
+  { id: "anhaenger", label: "Anhänger" },
+  { id: "seminare", label: "Seminare" },
   { id: "alle", label: "Alle" },
-  ...LICENSE_CATEGORIES.map((category) => ({
-    id: category.id as CategoryFilter,
-    label: category.label,
-  })),
 ];
+
+const LESSON_PRESETS = [
+  { count: 12, label: "Erfahren" },
+  { count: 20, label: "Standard" },
+  { count: 28, label: "Extra sicher" },
+] as const;
 
 function formatEur(value: number): string {
   return EUR_FORMATTER.format(value);
@@ -68,7 +74,7 @@ function formatEur(value: number): string {
 export function CostCalculatorSection() {
   const prefersReducedMotion = useReducedMotion();
   const { openOverlay } = useContactOverlay();
-  const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("alle");
+  const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("pkw");
   const [selectedClassId, setSelectedClassId] = useState<string>("klasse-b197");
   const [practiceLessons, setPracticeLessons] = useState<number>(
     DEFAULT_PRACTICE_LESSONS["klasse-b197"] ?? 20,
@@ -148,19 +154,41 @@ export function CostCalculatorSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 lg:mt-12 lg:grid-cols-12 lg:items-start lg:gap-8">
+        {/* Mobile Sticky Live-Price Preview Bar */}
+        <div className="sticky top-[4.5rem] z-30 mt-6 lg:hidden">
+          <div className="flex items-center justify-between gap-3 rounded-[20px] bg-[#111111] px-4 py-3 text-[#ECF0F1] shadow-lg ring-1 ring-[#ECF0F1]/10">
+            <div className="min-w-0">
+              <p className="truncate text-[10px] font-bold uppercase tracking-[0.16em] text-[#ECF0F1]/65">
+                Klasse {selectedClass.code}
+                {!isFlatRateCourse ? ` · ${practiceLessons} Fahrten` : " · Paket"}
+              </p>
+              <p className="font-display text-2xl uppercase leading-none text-[#FE7D21] tabular-nums">
+                ≈ {formatEur(totalEstimate)}
+              </p>
+            </div>
+            <a
+              href="#kostenrechner-ergebnis"
+              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full bg-[#FE7D21] px-3.5 py-2 text-xs font-bold text-[#111111] transition-colors active:bg-[#E56910]"
+            >
+              Details
+              <ArrowDown className="h-3.5 w-3.5 stroke-[2.5]" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <div className="mt-6 grid gap-6 lg:mt-12 lg:grid-cols-12 lg:items-start lg:gap-8">
           {/* Left Panel: Clean #FFFFFF Configuration Card */}
           <div className="min-w-0 rounded-[24px] bg-[#FFFFFF] p-4 shadow-[0_12px_36px_rgba(17,17,17,0.05)] ring-1 ring-[#111111]/8 sm:p-8 lg:col-span-7">
             {/* Step 1: Category Filter + Class Selector */}
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                 <h3 className="font-display text-xl uppercase tracking-wide text-[#111111]">
                   1. Führerscheinklasse wählen
                 </h3>
                 <div
                   role="tablist"
                   aria-label="Klassen-Kategorie filtern"
-                  className="inline-flex max-w-full flex-wrap gap-1 rounded-full bg-[#E2E7E9] p-1"
+                  className="no-scrollbar inline-flex max-w-full flex-nowrap gap-1 overflow-x-auto rounded-full bg-[#E2E7E9] p-1"
                 >
                   {CATEGORY_TABS.map((tab) => {
                     const isActive = categoryFilter === tab.id;
@@ -171,7 +199,7 @@ export function CostCalculatorSection() {
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => setCategoryFilter(tab.id)}
-                        className={`relative rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FE7D21] ${
+                        className={`relative min-h-[40px] shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FE7D21] sm:min-h-0 ${
                           isActive
                             ? "text-[#111111]"
                             : "text-[#111111]/70 hover:text-[#111111]"
@@ -199,7 +227,7 @@ export function CostCalculatorSection() {
               <div
                 role="radiogroup"
                 aria-label="Führerscheinklasse auswählen"
-                className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3"
+                className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-5 sm:grid-cols-3 sm:gap-3"
               >
                 {visibleClasses.map((item) => {
                   const isSelected = item.id === selectedClass.id;
@@ -210,28 +238,30 @@ export function CostCalculatorSection() {
                       role="radio"
                       aria-checked={isSelected}
                       onClick={() => handleSelectClass(item)}
-                      className={`group relative flex min-w-0 flex-col items-start rounded-[16px] border-[1.5px] p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FE7D21] sm:p-3.5 ${
+                      className={`group relative flex min-h-[104px] min-w-0 flex-col items-start justify-between rounded-[16px] border-[1.5px] p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FE7D21] sm:min-h-0 sm:p-3.5 ${
                         isSelected
                           ? "border-[#FE7D21] bg-[#FE7D21]/10"
                           : "border-[#111111]/10 bg-[#ECF0F1]/55 hover:border-[#111111]/35"
                       }`}
                     >
-                      <div className="flex w-full items-center justify-between gap-2">
-                        <span className="font-display text-xl uppercase leading-none text-[#111111]">
-                          {item.code}
-                        </span>
-                        {item.badge ? (
-                          <span className="truncate rounded-full bg-[#111111] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#FE7D21]">
-                            {item.badge}
+                      <div className="w-full min-w-0">
+                        <div className="flex w-full items-center justify-between gap-1.5">
+                          <span className="font-display text-2xl uppercase leading-none text-[#111111] sm:text-xl">
+                            {item.code}
                           </span>
-                        ) : null}
+                          {item.badge ? (
+                            <span className="shrink-0 rounded-full bg-[#111111] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[#FE7D21] sm:text-[10px]">
+                              {item.badge.length > 10 ? "Top" : item.badge}
+                            </span>
+                          ) : null}
+                        </div>
+                        <span className="mt-1.5 block w-full truncate text-xs font-semibold text-[#111111]/85">
+                          {item.name}
+                        </span>
                       </div>
-                      <span className="mt-1.5 w-full truncate text-xs font-semibold text-[#111111]/85">
-                        {item.name}
-                      </span>
-                      <span className="mt-2 text-xs text-[#757575] tabular-nums">
+                      <span className="mt-2 block text-[11px] leading-snug text-[#757575] tabular-nums sm:text-xs">
                         {item.category === "pkw"
-                          ? `${formatEur(item.lessonPrice)} / 45 Min. · Grundbetrag ${formatEur(item.baseFee)}`
+                          ? `${formatEur(item.lessonPrice)} / 45 Min.`
                           : `Grundbetrag ${formatEur(item.baseFee)}`}
                       </span>
                     </button>
@@ -291,13 +321,8 @@ export function CostCalculatorSection() {
                           setPracticeLessons(Number(event.target.value))
                         }
                         aria-valuetext={`${practiceLessons} Übungsfahrten à ${formatEur(selectedClass.lessonPrice)}`}
-                        className="h-2.5 w-full cursor-pointer appearance-none rounded-full bg-[#E2E7E9] accent-[#FE7D21]"
+                        className="h-3 w-full cursor-pointer appearance-none rounded-full bg-[#E2E7E9] accent-[#FE7D21]"
                       />
-                      <div className="mt-2 flex justify-between text-xs text-[#757575] tabular-nums">
-                        <span>{MIN_LESSONS} (Erfahren)</span>
-                        <span>20 (Durchschnitt)</span>
-                        <span>{MAX_LESSONS} (Extra sicher)</span>
-                      </div>
                     </div>
 
                     <button
@@ -309,6 +334,27 @@ export function CostCalculatorSection() {
                     >
                       <Plus className="h-4 w-4" aria-hidden="true" />
                     </button>
+                  </div>
+
+                  {/* Tappable Quick-Preset Chips for effortless mobile thumb selection */}
+                  <div className="mt-3.5 grid grid-cols-3 gap-2">
+                    {LESSON_PRESETS.map((preset) => {
+                      const isActive = practiceLessons === preset.count;
+                      return (
+                        <button
+                          key={preset.count}
+                          type="button"
+                          onClick={() => setPracticeLessons(preset.count)}
+                          className={`min-h-[40px] rounded-full border px-2 py-1.5 text-center text-xs font-bold tabular-nums transition-colors ${
+                            isActive
+                              ? "border-[#FE7D21] bg-[#FE7D21]/15 text-[#111111]"
+                              : "border-[#111111]/10 bg-[#ECF0F1]/70 text-[#757575] hover:border-[#111111]/25 hover:text-[#111111]"
+                          }`}
+                        >
+                          {preset.count} · {preset.label}
+                        </button>
+                      );
+                    })}
                   </div>
 
                   <p className="mt-3 text-xs text-[#757575] tabular-nums">
@@ -406,9 +452,10 @@ export function CostCalculatorSection() {
 
           {/* Right Sticky Summary: High-Contrast #111111 Card */}
           <aside
+            id="kostenrechner-ergebnis"
             aria-label="Kostenaufstellung"
             aria-live="polite"
-            className="min-w-0 rounded-[24px] bg-[#111111] p-5 text-[#ECF0F1] shadow-xl sm:p-8 lg:sticky lg:top-24 lg:col-span-5"
+            className="min-w-0 scroll-mt-24 rounded-[24px] bg-[#111111] p-5 text-[#ECF0F1] shadow-xl sm:p-8 lg:sticky lg:top-24 lg:col-span-5"
           >
             <div className="flex items-start justify-between gap-3 border-b border-[#ECF0F1]/12 pb-5">
               <div className="min-w-0">
